@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1242" height="2436" viewBox="0 0 1242 2436" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1242" height="2436" fill="#007AFF"/>
+  
+  <!-- Sound waves -->
+  <g transform="translate(621, 1218)" stroke="white" stroke-width="40" fill="none">
+    <!-- Inner wave -->
+    <circle r="160" opacity="0.9"/>
+    <!-- Middle wave -->
+    <circle r="280" opacity="0.7"/>
+    <!-- Outer wave -->
+    <circle r="400" opacity="0.5"/>
+  </g>
+  
+  <!-- App name -->
+  <text x="621" y="1818" font-family="Ubuntu-Bold" font-size="120" fill="white" text-anchor="middle">
+    Just Noise
+  </text>
+</svg> 
