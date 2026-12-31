@@ -1,11 +1,11 @@
-appId: com.myctrdev.serein
-name: Serein core playback and persistence smoke test
+appId: com.myctrdev.duskfern
+name: Duskfern core playback and persistence smoke test
 tags:
   - smoke
 ---
 - launchApp:
     clearState: true
-- assertVisible: "Serein"
+- assertVisible: "Duskfern"
 - assertVisible: "Featured"
 - assertVisible: "All sounds"
 - takeScreenshot: docs/qa/screenshots/01-sounds-light

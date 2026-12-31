@@ -1,6 +1,6 @@
 import Foundation
 
-// Generates Serein's original, license-free ambient loops.
+// Generates Duskfern's original, license-free ambient loops.
 // Every track is synthesized from seeded procedural noise, shaped with simple
 // filters, crossfaded into a seamless 60 second loop, and encoded to AAC .m4a
 // with macOS afconvert.
@@ -146,7 +146,7 @@ func writeWav(_ samples: [Double], to url: URL) throws {
 func encode(_ samples: [Double], name: String) throws {
     try FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
     let raw = normalize(crossfadeToLoop(samples))
-    let wavURL = URL(fileURLWithPath: "/tmp/serein-\(name).wav")
+    let wavURL = URL(fileURLWithPath: "/tmp/duskfern-\(name).wav")
     let outURL = outputDir.appendingPathComponent("\(name).m4a")
     try writeWav(raw, to: wavURL)
     let process = Process()
@@ -336,4 +336,4 @@ do {
     try encode(mixed, name: "train")
 }
 
-print("All Serein audio loops generated.")
+print("All Duskfern audio loops generated.")

@@ -24,7 +24,7 @@ if you would like.
 
 ## Scope notes
 
-Serein is an offline app and does not run a server or collect user accounts.
+Duskfern is an offline app and does not run a server or collect user accounts.
 Relevant areas include:
 
 - Local storage of preferences and favorites

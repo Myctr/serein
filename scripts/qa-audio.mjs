@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// macOS-only objective audio QA for Serein loops.
+// macOS-only objective audio QA for Duskfern loops.
 // Decodes each AAC loop to 16-bit PCM with afconvert and checks duration, RMS,
 // peak, DC offset, and loop-boundary continuity.
 import { execFileSync } from 'node:child_process';
@@ -51,7 +51,7 @@ const report = [];
 for (const name of names) {
   const input = join(root, 'assets/audio', `${name}.m4a`);
   if (!existsSync(input)) throw new Error(`Missing audio: ${input}`);
-  const wav = `/tmp/serein-qa-${name}.wav`;
+  const wav = `/tmp/duskfern-qa-${name}.wav`;
   execFileSync('/usr/bin/afconvert', [input, wav, '-f', 'WAVE', '-d', 'LEI16']);
   const { fmt, samples } = readWav(wav);
   rmSync(wav, { force: true });

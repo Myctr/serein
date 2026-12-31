@@ -19,7 +19,7 @@ for (const locale of locales) {
   const meta = JSON.parse(readFileSync(file, 'utf8'));
   const prefix = `${locale}:`;
   check(meta.locale === locale, `${prefix} locale mismatch`);
-  check(meta.appName === 'Serein', `${prefix} appName`);
+  check(meta.appName === 'Duskfern', `${prefix} appName`);
   check(meta.subtitle.length > 0 && meta.subtitle.length <= 30, `${prefix} subtitle too long (${meta.subtitle.length})`);
   check(meta.shortDescription.length > 0 && meta.shortDescription.length <= 80, `${prefix} shortDescription too long`);
   check(meta.promotionalText.length <= 170, `${prefix} promotionalText too long (${meta.promotionalText.length})`);

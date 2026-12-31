@@ -1,12 +1,12 @@
-# Politique de confidentialité de Serein
+# Politique de confidentialité de Duskfern
 
 Date d’entrée en vigueur : 31 décembre 2026
 
-Serein fonctionne entièrement sur votre appareil. Nous n’exploitons aucun système de compte ni serveur recevant vos données d’utilisation.
+Duskfern fonctionne entièrement sur votre appareil. Nous n’exploitons aucun système de compte ni serveur recevant vos données d’utilisation.
 
-## Ce que Serein stocke
+## Ce que Duskfern stocke
 
-Serein enregistre uniquement localement sur votre appareil :
+Duskfern enregistre uniquement localement sur votre appareil :
 
 - La langue et le thème
 - Le volume et le fondu
@@ -23,15 +23,15 @@ Ces préférences restent dans le stockage local de l’application et ne nous s
 
 ## Achats
 
-Serein est une application payante achetée via l’App Store ou Google Play. Le paiement, les reçus, les remboursements et l’historique d’achat sont gérés par la boutique. Nous ne recevons pas vos coordonnées bancaires.
+Duskfern est une application payante achetée via l’App Store ou Google Play. Le paiement, les reçus, les remboursements et l’historique d’achat sont gérés par la boutique. Nous ne recevons pas vos coordonnées bancaires.
 
 ## Confidentialité des enfants
 
-Serein ne collecte aucune donnée personnelle, y compris auprès des enfants.
+Duskfern ne collecte aucune donnée personnelle, y compris auprès des enfants.
 
 ## Suppression des données
 
-La désinstallation de Serein supprime les préférences et favoris stockés localement. Les reçus d’achat sont gérés par la boutique.
+La désinstallation de Duskfern supprime les préférences et favoris stockés localement. Les reçus d’achat sont gérés par la boutique.
 
 ## Modifications
 

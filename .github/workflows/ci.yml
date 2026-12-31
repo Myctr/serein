@@ -35,6 +35,6 @@ jobs:
       - name: Check generated legal site is committed
         run: git diff --exit-code -- legal-site
       - name: Export iOS JS bundle
-        run: npx expo export --platform ios --output-dir /tmp/serein-export-ios --clear
+        run: npx expo export --platform ios --output-dir /tmp/duskfern-export-ios --clear
       - name: Export Android JS bundle
-        run: npx expo export --platform android --output-dir /tmp/serein-export-android --clear
+        run: npx expo export --platform android --output-dir /tmp/duskfern-export-android --clear

@@ -1,6 +1,6 @@
-# Assistance Serein
+# Assistance Duskfern
 
-Serein est une application de sons hors ligne pour le sommeil, la concentration et la détente.
+Duskfern est une application de sons hors ligne pour le sommeil, la concentration et la détente.
 
 ## Contact
 
@@ -14,7 +14,7 @@ Merci d’indiquer le modèle de votre appareil, votre version d’iOS ou d’An
 
 Ouvrez l’onglet Sons, choisissez un son puis appuyez sur le bouton de lecture. Vous pouvez aussi lire depuis le mini-lecteur.
 
-### Serein fonctionne-t-il hors ligne ?
+### Duskfern fonctionne-t-il hors ligne ?
 
 Oui. Tous les sons sont inclus dans l’application et fonctionnent sans connexion Internet.
 
@@ -36,7 +36,7 @@ Ouvrez l’onglet Réglages puis choisissez Langue ou Apparence.
 
 ### Comment restaurer mon achat ?
 
-Serein est une application payante unique. Réinstallez-la depuis l’App Store ou Google Play avec le même compte de boutique.
+Duskfern est une application payante unique. Réinstallez-la depuis l’App Store ou Google Play avec le même compte de boutique.
 
 ### Où trouver les licences audio et polices ?
 

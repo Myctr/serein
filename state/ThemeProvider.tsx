@@ -17,7 +17,7 @@ import {
   type ThemeScheme,
 } from '../constants/theme';
 
-const THEME_STORAGE_KEY = '@serein/theme.v1';
+const THEME_STORAGE_KEY = '@duskfern/theme.v1';
 
 interface ThemeContextValue {
   preference: ThemePreference;

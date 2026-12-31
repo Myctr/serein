@@ -101,7 +101,7 @@ export default function SoundsScreen() {
       <View style={styles.header}>
         <BrandMark size={40} />
         <View style={styles.headerCopy}>
-          <AppText variant="title">Serein</AppText>
+          <AppText variant="title">Duskfern</AppText>
           <AppText variant="caption" tone="muted">
             {t('about-body')}
           </AppText>

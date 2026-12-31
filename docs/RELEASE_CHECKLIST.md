@@ -1,6 +1,6 @@
-# Serein Release Checklist — Store & Legal
+# Duskfern Release Checklist — Store & Legal
 
-Use this checklist for the Serein 1.0.0 paid release on the App Store and Google
+Use this checklist for the Duskfern 1.0.0 paid release on the App Store and Google
 Play. Steps that require store credentials or human review are marked `[ ]` and
 must be completed by an operator with access to the store accounts.
 
@@ -10,7 +10,7 @@ must be completed by an operator with access to the store accounts.
 - [x] Static legal site generated (`legal-site/` via `npm run legal:build`).
 - [x] Deploy `legal-site/` to GitHub Pages via `.github/workflows/deploy-legal-site.yml`.
 - [x] Confirm the live URLs match `store/metadata/*.json`:
-      `https://myctr.github.io/serein/{locale}/{privacy,terms,support}/`.
+      `https://myctr.github.io/duskfern/{locale}/{privacy,terms,support}/`.
 - [ ] Human/legal review of the final legal copy and jurisdiction details.
 
 ## Listing assets
@@ -28,7 +28,7 @@ must be completed by an operator with access to the store accounts.
 
 ## Build and signing
 
-- [x] Bundle identifiers: `com.myctrdev.serein` for iOS and Android.
+- [x] Bundle identifiers: `com.myctrdev.duskfern` for iOS and Android.
 - [x] Version metadata: `1.0.0`, iOS build `1`, Android versionCode `1`.
 - [x] `eas.json` with development, preview, and production profiles.
 - [x] `expo-audio` background playback plugin configured.
@@ -41,7 +41,7 @@ must be completed by an operator with access to the store accounts.
 
 ## App Store Connect (manual)
 
-- [ ] App record created with bundle `com.myctrdev.serein`; primary language
+- [ ] App record created with bundle `com.myctrdev.duskfern`; primary language
       English (U.S.).
 - [ ] Paid Applications Agreement, tax, and banking active.
 - [ ] App price: paid tier US$3.99; **no** in-app purchases or subscriptions.
@@ -56,7 +56,7 @@ must be completed by an operator with access to the store accounts.
 
 ## Google Play Console (manual)
 
-- [ ] App created with package `com.myctrdev.serein`; default language English.
+- [ ] App created with package `com.myctrdev.duskfern`; default language English.
 - [ ] Paid app price set to US$3.99 (or local equivalent); no in-app products.
 - [ ] Store listing: title, short/full description, graphics, screenshots for
       phone/tablet from `store/screenshots/android/`.
@@ -70,7 +70,7 @@ must be completed by an operator with access to the store accounts.
 ## Store pricing notes
 
 - App Store: paid download, one-time purchase. No `In-App Purchases` or
-  `Subscriptions` products are created for Serein.
+  `Subscriptions` products are created for Duskfern.
 - Google Play: paid app with `Free`/`Paid` set to paid; no in-app products.
 - The paid price is the only monetization; there are no credits, paywalls, or
   promotional unlock codes.

@@ -1,6 +1,6 @@
-# Serein Support
+# Duskfern Support
 
-Serein is an offline noise app for sleep, focus, and relaxation.
+Duskfern is an offline noise app for sleep, focus, and relaxation.
 
 ## Contact
 
@@ -14,7 +14,7 @@ Please include your device model, iOS or Android version, and a short descriptio
 
 Open the Sounds tab, choose a sound, then press the play button. You can also press play from the mini player.
 
-### Does Serein work offline?
+### Does Duskfern work offline?
 
 Yes. All sounds are included in the app and work without an internet connection.
 
@@ -36,7 +36,7 @@ Open the Settings tab, then choose Language or Appearance.
 
 ### How do I restore my purchase?
 
-Serein is a one-time paid app. Reinstall it from the App Store or Google Play using the same store account that purchased it.
+Duskfern is a one-time paid app. Reinstall it from the App Store or Google Play using the same store account that purchased it.
 
 ### Where are the audio and font licenses?
 

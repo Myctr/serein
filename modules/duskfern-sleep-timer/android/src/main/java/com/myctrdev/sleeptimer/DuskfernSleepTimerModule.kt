@@ -15,12 +15,12 @@ import expo.modules.kotlin.modules.ModuleDefinition
  * Handler callback and sends a media pause key to the active media session,
  * which stops expo-audio playback even while the app is in the background.
  */
-class SereinSleepTimerModule : Module() {
+class DuskfernSleepTimerModule : Module() {
   private val handler = Handler(Looper.getMainLooper())
   private var pending: Runnable? = null
 
   override fun definition() = ModuleDefinition {
-    Name("SereinSleepTimer")
+    Name("DuskfernSleepTimer")
 
     Function("start") { durationMs: Double ->
       cancelInternal()

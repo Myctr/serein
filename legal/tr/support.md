@@ -1,6 +1,6 @@
-# Serein Destek
+# Duskfern Destek
 
-Serein uyku, odak ve rahatlama için çevrimdışı bir gürültü uygulamasıdır.
+Duskfern uyku, odak ve rahatlama için çevrimdışı bir gürültü uygulamasıdır.
 
 ## İletişim
 
@@ -14,7 +14,7 @@ Lütfen cihaz modelinizi, iOS veya Android sürümünüzü ve sorunun kısa bir 
 
 Sesler sekmesini açın, bir ses seçin ve oynat düğmesine basın. Mini oynatıcıdan da oynatabilirsiniz.
 
-### Serein çevrimdışı çalışır mı?
+### Duskfern çevrimdışı çalışır mı?
 
 Evet. Tüm sesler uygulamaya dahildir ve internet bağlantısı olmadan çalışır.
 
@@ -36,7 +36,7 @@ Ayarlar sekmesini açıp Dil veya Görünüm bölümünü seçin.
 
 ### Satın alımımı nasıl geri yüklerim?
 
-Serein tek seferlik ücretli bir uygulamadır. Satın aldığınız mağaza hesabıyla App Store veya Google Play'den yeniden yükleyin.
+Duskfern tek seferlik ücretli bir uygulamadır. Satın aldığınız mağaza hesabıyla App Store veya Google Play'den yeniden yükleyin.
 
 ### Ses ve yazı tipi lisansları nerede?
 

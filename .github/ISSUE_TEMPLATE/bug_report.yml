@@ -1,5 +1,5 @@
 name: Bug report
-description: Report something that is not working as expected in Serein.
+description: Report something that is not working as expected in Duskfern.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -34,7 +34,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Serein version
+      label: Duskfern version
       placeholder: "1.0.0"
   - type: input
     id: device

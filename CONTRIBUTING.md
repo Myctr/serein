@@ -1,6 +1,6 @@
-# Contributing to Serein
+# Contributing to Duskfern
 
-Thanks for helping make Serein a calmer place. This project is an open-source
+Thanks for helping make Duskfern a calmer place. This project is an open-source
 Expo/React Native app distributed as a paid download on the App Store and Google
 Play. The source is MIT licensed; all contributions are accepted under the same
 license unless stated otherwise.
@@ -85,7 +85,7 @@ for simulator/emulator commands and the physical-device matrix.
 
 ## Translations
 
-Serein ships in English, Turkish, German, French, and Arabic. When adding UI
+Duskfern ships in English, Turkish, German, French, and Arabic. When adding UI
 copy, add every key to all five languages in `utils/i18n.ts` so parity tests
 stay green. Arabic is RTL; test layout changes in RTL when touching navigation.
 

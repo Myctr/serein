@@ -1,8 +1,0 @@
-{
-  "name": "serein-sleep-timer",
-  "version": "1.0.0",
-  "description": "Local Android module that pauses Serein playback when a sleep timer elapses in the background.",
-  "main": "index.ts",
-  "license": "MIT",
-  "private": true
-}

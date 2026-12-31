@@ -1,15 +1,16 @@
 # Store Listing Pack
 
-Ready-to-paste App Store Connect and Google Play listing assets for Serein.
+Ready-to-paste App Store Connect and Google Play listing assets for Duskfern.
 
 ## Product
 
 | Field | Value |
 | --- | --- |
-| App name | Serein |
+| App name | Duskfern |
+| Name check | App Store and Google Play searches on 2026-12-31 found no existing Duskfern app |
 | Tagline | Calm sounds for sleep, focus, and everything between. |
-| iOS bundle ID | `com.myctrdev.serein` |
-| Android package | `com.myctrdev.serein` |
+| iOS bundle ID | `com.myctrdev.duskfern` |
+| Android package | `com.myctrdev.duskfern` |
 | Version | `1.0.0` (build 1 / versionCode 1) |
 | Business model | Paid app — one-time purchase, no IAP, no subscriptions |
 | Suggested price | US$3.99 (€3.99 equivalent local tiers) |
@@ -73,7 +74,7 @@ The metadata uses the live GitHub Pages base URL, deployed by the
 `Deploy legal site` workflow:
 
 ```text
-https://myctr.github.io/serein/
+https://myctr.github.io/duskfern/
 ```
 
 The public pages are:
@@ -88,7 +89,7 @@ after any legal copy change before pasting them into the store consoles.
 ## Review notes
 
 ```text
-Serein is a paid, offline noise app. No account or sign-in is required. No
+Duskfern is a paid, offline noise app. No account or sign-in is required. No
 third-party ads, analytics, tracking, or ATT prompt are included.
 
 Core flow:

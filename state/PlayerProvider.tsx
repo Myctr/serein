@@ -15,7 +15,7 @@ import {
   useAudioPlayerStatus,
 } from 'expo-audio';
 import { getSoundById, type SoundDefinition } from '../constants/sounds';
-import nativeSleepTimer from '../modules/serein-sleep-timer';
+import nativeSleepTimer from '../modules/duskfern-sleep-timer';
 import {
   CountdownTimer,
   FADE_OUT_WINDOW_SECONDS,
@@ -24,11 +24,11 @@ import {
 import { useI18n } from './I18nProvider';
 
 const STORAGE_KEYS = {
-  lastSound: '@serein/sound/last.v1',
-  favorites: '@serein/favorites.v1',
-  recents: '@serein/recents.v1',
-  volume: '@serein/volume.v1',
-  fadeOut: '@serein/fade-out.v1',
+  lastSound: '@duskfern/sound/last.v1',
+  favorites: '@duskfern/favorites.v1',
+  recents: '@duskfern/recents.v1',
+  volume: '@duskfern/volume.v1',
+  fadeOut: '@duskfern/fade-out.v1',
 } as const;
 
 const DEFAULT_VOLUME = 0.85;
@@ -223,7 +223,7 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
   const metadata = useMemo(
     () => ({
       title: t(selectedSound.nameKey),
-      artist: 'Serein',
+      artist: 'Duskfern',
       albumTitle: t(selectedSound.useCaseKeys[0]),
     }),
     [selectedSound, t],

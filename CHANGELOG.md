@@ -1,11 +1,19 @@
 # Changelog
 
-All notable changes to Serein are documented in this file.
+All notable changes to Duskfern are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Changed
+
+- Renamed the app to **Duskfern** after App Store Connect rejected the initial
+  working name as already in use. Updated display name, slug, URL scheme, bundle
+  identifiers (`com.myctrdev.duskfern`), local storage prefixes, native module
+  names, legal pages, store metadata, URLs, and generated screenshots. App Store
+  and Google Play searches found no existing Duskfern app.
 
 ### Added
 
@@ -27,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Sound cards and the mini player now keep favorite/play controls as sibling
   buttons and provide explicit accessibility labels for VoiceOver/TalkBack.
 - Background sleep timer on Android now pauses playback at the deadline through
-  the local `serein-sleep-timer` native module, since React Native JS timers are
+  the local `duskfern-sleep-timer` native module, since React Native JS timers are
   suspended while the app is backgrounded.
 
 ## [1.0.0] — 2026-12-31
@@ -49,8 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Renamed the project from the Expo template to **Serein** with bundle IDs
-  `com.myctrdev.serein`.
+- Renamed the project from the Expo template to **Duskfern** with bundle IDs
+  `com.myctrdev.duskfern`.
 - Upgraded to Expo SDK 58 / React Native 0.88 and migrated audio from `expo-av`
   to `expo-audio`.
 - Replaced the legacy personal-use audio recordings with original CC0 loops.

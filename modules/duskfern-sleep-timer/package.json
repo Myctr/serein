@@ -1,0 +1,8 @@
+{
+  "name": "duskfern-sleep-timer",
+  "version": "1.0.0",
+  "description": "Local Android module that pauses Duskfern playback when a sleep timer elapses in the background.",
+  "main": "index.ts",
+  "license": "MIT",
+  "private": true
+}

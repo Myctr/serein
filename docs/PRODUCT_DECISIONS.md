@@ -1,16 +1,26 @@
-# Serein — Product Decisions
+# Duskfern — Product Decisions
 
 ## Identity
 
 | Decision | Value |
 | --- | --- |
-| Product name | **Serein** |
+| Product name | **Duskfern** |
 | Tagline | *Calm sounds for sleep, focus, and everything between.* |
-| iOS bundle identifier | `com.myctrdev.serein` |
-| Android package | `com.myctrdev.serein` |
-| URL scheme | `serein` |
+| iOS bundle identifier | `com.myctrdev.duskfern` |
+| Android package | `com.myctrdev.duskfern` |
+| URL scheme | `duskfern` |
 | License | MIT |
 | Target platforms | iOS and Android (Expo managed) |
+
+### Name change
+
+App Store Connect rejected the initial working name during App Record Creation
+because it was already in use. **Duskfern** was selected after checking the App
+Store, Google Play, and general web search; no existing app named Duskfern was
+found on either store as of 2026-12-31. The name, slug, scheme, bundle
+identifiers, storage prefixes, local module names, legal pages, store metadata,
+URLs, and screenshots were updated together. Re-check availability when creating
+the store records, since names can be registered at any time.
 
 ## Business model
 

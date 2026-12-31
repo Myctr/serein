@@ -1,12 +1,12 @@
-# Serein Gizlilik Politikası
+# Duskfern Gizlilik Politikası
 
 Yürürlük tarihi: 31 Aralık 2026
 
-Serein tamamen cihazınızda çalışacak şekilde tasarlanmıştır. Bir hesap sistemi veya kullanım verilerinizi alan bir sunucu işletmiyoruz.
+Duskfern tamamen cihazınızda çalışacak şekilde tasarlanmıştır. Bir hesap sistemi veya kullanım verilerinizi alan bir sunucu işletmiyoruz.
 
-## Serein'in sakladığı bilgiler
+## Duskfern'in sakladığı bilgiler
 
-Serein aşağıdaki tercihleri yalnızca cihazınızda saklar:
+Duskfern aşağıdaki tercihleri yalnızca cihazınızda saklar:
 
 - Dil ve görünüm teması
 - Ses düzeyi ve karartma tercihleri
@@ -23,15 +23,15 @@ Bu tercihler cihazınızın yerel uygulama depolamasında tutulur ve bize gönde
 
 ## Satın almalar
 
-Serein, Apple App Store veya Google Play üzerinden satın alınan ücretli bir uygulamadır. Ödeme, makbuz, iade ve satın alma geçmişi mağaza tarafından yönetilir. Kart bilgilerinizi almayız.
+Duskfern, Apple App Store veya Google Play üzerinden satın alınan ücretli bir uygulamadır. Ödeme, makbuz, iade ve satın alma geçmişi mağaza tarafından yönetilir. Kart bilgilerinizi almayız.
 
 ## Çocukların gizliliği
 
-Serein, çocuklar dahil hiç kimseden kişisel bilgi toplamaz.
+Duskfern, çocuklar dahil hiç kimseden kişisel bilgi toplamaz.
 
 ## Verilerin silinmesi
 
-Serein'i kaldırdığınızda yerel tercihler ve favoriler cihazınızdan silinir. Mağaza satın alma kayıtları mağaza tarafından yönetilir.
+Duskfern'i kaldırdığınızda yerel tercihler ve favoriler cihazınızdan silinir. Mağaza satın alma kayıtları mağaza tarafından yönetilir.
 
 ## Değişiklikler
 

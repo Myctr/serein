@@ -1,6 +1,6 @@
-# Serein Support
+# Duskfern Support
 
-Serein ist eine Offline-Klang-App zum Schlafen, Fokussieren und Entspannen.
+Duskfern ist eine Offline-Klang-App zum Schlafen, Fokussieren und Entspannen.
 
 ## Kontakt
 
@@ -14,7 +14,7 @@ Bitte nenne dein Gerätemodell, deine iOS- oder Android-Version und eine kurze B
 
 Öffne den Tab Klänge, wähle einen Klang und tippe auf die Wiedergabetaste. Du kannst auch über den Mini-Player abspielen.
 
-### Funktioniert Serein offline?
+### Funktioniert Duskfern offline?
 
 Ja. Alle Klänge sind in der App enthalten und funktionieren ohne Internetverbindung.
 
@@ -36,7 +36,7 @@ Tippe auf das Herz einer Klangkarte, um den Klang unter Favoriten zu speichern. 
 
 ### Wie stelle ich meinen Kauf wieder her?
 
-Serein ist eine kostenpflichtige Einmal-App. Installiere sie über den App Store oder Google Play mit demselben Store-Konto erneut.
+Duskfern ist eine kostenpflichtige Einmal-App. Installiere sie über den App Store oder Google Play mit demselben Store-Konto erneut.
 
 ### Wo finde ich Audio- und Schriftlizenzen?
 

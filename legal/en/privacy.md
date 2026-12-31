@@ -1,12 +1,12 @@
-# Serein Privacy Policy
+# Duskfern Privacy Policy
 
 Effective date: December 31, 2026
 
-Serein is designed to work entirely on your device. We do not operate an account system or a server that receives your usage data.
+Duskfern is designed to work entirely on your device. We do not operate an account system or a server that receives your usage data.
 
-## What Serein stores
+## What Duskfern stores
 
-Serein stores the following preferences locally on your device:
+Duskfern stores the following preferences locally on your device:
 
 - Language and appearance theme
 - Volume and fade-out preferences
@@ -23,15 +23,15 @@ These preferences are kept with your device's local app storage and are not tran
 
 ## Purchases
 
-Serein is a paid app purchased through the Apple App Store or Google Play. Payment, receipts, refunds, and purchase history are handled by the store. We do not receive your card details.
+Duskfern is a paid app purchased through the Apple App Store or Google Play. Payment, receipts, refunds, and purchase history are handled by the store. We do not receive your card details.
 
 ## Children's privacy
 
-Serein does not collect personal information from anyone, including children.
+Duskfern does not collect personal information from anyone, including children.
 
 ## Data deletion
 
-Uninstalling Serein removes the locally stored preferences and favorites from your device. Store purchase records are managed by the store.
+Uninstalling Duskfern removes the locally stored preferences and favorites from your device. Store purchase records are managed by the store.
 
 ## Changes
 

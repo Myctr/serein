@@ -1,12 +1,12 @@
-# Serein Datenschutzerklärung
+# Duskfern Datenschutzerklärung
 
 Gültig ab: 31. Dezember 2026
 
-Serein ist so gestaltet, dass die App vollständig auf deinem Gerät läuft. Wir betreiben kein Konto-System und keinen Server, der Nutzungsdaten empfängt.
+Duskfern ist so gestaltet, dass die App vollständig auf deinem Gerät läuft. Wir betreiben kein Konto-System und keinen Server, der Nutzungsdaten empfängt.
 
-## Was Serein speichert
+## Was Duskfern speichert
 
-Serein speichert folgende Einstellungen nur lokal auf deinem Gerät:
+Duskfern speichert folgende Einstellungen nur lokal auf deinem Gerät:
 
 - Sprache und Erscheinungsbild
 - Lautstärke und Ausblend-Einstellung
@@ -23,15 +23,15 @@ Diese Einstellungen bleiben im lokalen App-Speicher und werden nicht an uns übe
 
 ## Käufe
 
-Serein ist eine kostenpflichtige App, die über den Apple App Store oder Google Play gekauft wird. Zahlung, Belege, Erstattungen und Kaufverlauf werden vom Store verwaltet. Wir erhalten keine Kartendaten.
+Duskfern ist eine kostenpflichtige App, die über den Apple App Store oder Google Play gekauft wird. Zahlung, Belege, Erstattungen und Kaufverlauf werden vom Store verwaltet. Wir erhalten keine Kartendaten.
 
 ## Datenschutz von Kindern
 
-Serein erfasst von niemandem personenbezogene Daten, auch nicht von Kindern.
+Duskfern erfasst von niemandem personenbezogene Daten, auch nicht von Kindern.
 
 ## Datenlöschung
 
-Beim Deinstallieren von Serein werden lokal gespeicherte Einstellungen und Favoriten vom Gerät entfernt. Kaufdaten verwaltet der jeweilige Store.
+Beim Deinstallieren von Duskfern werden lokal gespeicherte Einstellungen und Favoriten vom Gerät entfernt. Kaufdaten verwaltet der jeweilige Store.
 
 ## Änderungen
 

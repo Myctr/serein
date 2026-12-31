@@ -18,7 +18,7 @@ import {
 } from '../utils/i18n';
 import type { TranslationKey as TranslationKeyType } from '../utils/i18n';
 
-const LANGUAGE_STORAGE_KEY = '@serein/language.v1';
+const LANGUAGE_STORAGE_KEY = '@duskfern/language.v1';
 
 export type { TranslationKey, TranslationParams };
 

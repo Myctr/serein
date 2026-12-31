@@ -2,7 +2,7 @@ import AppKit
 import CoreGraphics
 import Foundation
 
-// Generates the Serein app icon, Android adaptive foreground, splash mark, and favicon.
+// Generates the Duskfern app icon, Android adaptive foreground, splash mark, and favicon.
 // Usage: swift scripts/generate-brand-assets.swift
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
@@ -101,4 +101,4 @@ drawBackground(favCtx, size: CGFloat(faviconSize))
 drawWaveMark(favCtx, size: CGFloat(faviconSize), scale: 1.0)
 try save(favRep, "favicon.png")
 
-print("Generated Serein icons in assets/images.")
+print("Generated Duskfern icons in assets/images.")

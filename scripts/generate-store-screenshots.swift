@@ -106,7 +106,7 @@ func drawBrand(_ ctx: CGContext, top: CGFloat, canvasH: CGFloat, S: CGFloat, lig
         rounded(ctx, x: startX + CGFloat(i) * (barW + gap), top: markTop + (size - h) / 2, w: barW, h: h, r: barW / 2, fill: color("#7DE8D1"), canvasH: canvasH)
     }
     let textX = rtl ? markX - 480 * S : markX + size + 24 * S
-    drawText("Serein", x: textX, top: markTop + 10 * S, w: 440 * S, h: 86 * S, font: .systemFont(ofSize: 50 * S, weight: .bold), color: lightText ? color("#F1F7F5") : color("#17211C"), align: rtl ? .right : .left, rtl: rtl, canvasH: canvasH)
+    drawText("Duskfern", x: textX, top: markTop + 10 * S, w: 440 * S, h: 86 * S, font: .systemFont(ofSize: 50 * S, weight: .bold), color: lightText ? color("#F1F7F5") : color("#17211C"), align: rtl ? .right : .left, rtl: rtl, canvasH: canvasH)
 }
 
 func drawCheck(_ ctx: CGContext, x: CGFloat, top: CGFloat, size: CGFloat, bg: NSColor, fg: NSColor, canvasH: CGFloat) {
@@ -289,4 +289,4 @@ for file in files {
         try render(meta: meta, shot: shot, width: 1080, height: 1920, path: "store/screenshots/android/\(meta.locale)/\(shot.id).jpg")
     }
 }
-print("Generated Serein store screenshots for \(files.count) locales.")
+print("Generated Duskfern store screenshots for \(files.count) locales.")

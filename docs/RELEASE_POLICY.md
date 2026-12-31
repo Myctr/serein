@@ -1,6 +1,6 @@
 # Release and Versioning Policy
 
-Serein uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
+Duskfern uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ## Version rules
 

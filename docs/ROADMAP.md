@@ -1,12 +1,12 @@
-# Serein — Phased Roadmap
+# Duskfern — Phased Roadmap
 
 Each phase ends with lint, typecheck, tests, and a runnable Expo export where
-applicable. Phases 0–1 are the foundation; phases 2–7 turn Serein into a
+applicable. Phases 0–1 are the foundation; phases 2–7 turn Duskfern into a
 shipped product.
 
 ## Phase 0 — Product decisions & discovery
 
-- [x] Name, tagline, and bundle IDs (`com.myctrdev.serein`).
+- [x] Name, tagline, and bundle IDs (`com.myctrdev.duskfern`).
 - [x] Paid-app model (no subscriptions/credits/IAP/login/ads).
 - [x] Open-source license choice (MIT).
 - [x] Initial store category, age-rating, and privacy plan.
@@ -15,7 +15,7 @@ shipped product.
 ## Phase 1 — Project cleanup & foundation
 
 - [x] Remove `create-expo-app` template screens, components, hooks, and assets.
-- [x] Rename project to Serein in `app.json`, `package.json`, and storage keys.
+- [x] Rename project to Duskfern in `app.json`, `package.json`, and storage keys.
 - [x] Add iOS/Android bundle identifiers and version metadata.
 - [x] Add new brand icon, adaptive icon, splash mark, and favicon.
 - [x] Load the Ubuntu font family explicitly in the root layout.
@@ -96,9 +96,9 @@ shipped product.
       boundary continuity (`npm run qa:audio`, `docs/qa/audio-report.json`).
 - [x] Release-build Maestro smoke flows on iPhone 17 simulator (iOS 27.3) and
       Android 17 emulator: core playback/persistence and Arabic RTL
-      (`docs/QA_REPORT.md`, `docs/qa/screenshots/`).
+      (`docs/QA_REPORT.md`).
 - [x] Background 5-minute timer verified on simulator/emulator; Android uses
-      local native module `modules/serein-sleep-timer` to pause at the deadline.
+      local native module `modules/duskfern-sleep-timer` to pause at the deadline.
 - [ ] Subjective listening on device speakers/headphones (part of the manual
       QA matrix).
 - [ ] Physical iPhone and Android QA matrix (`docs/QA_PLAN.md`, DEV-01…DEV-11).

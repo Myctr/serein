@@ -87,7 +87,7 @@ function layout({ locale, dir, title, body, homeHref, nav }) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${escapeHtml(title)} — Serein</title>
+<title>${escapeHtml(title)} — Duskfern</title>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -115,11 +115,11 @@ footer { margin-top: 36px; color: #8298a8; font-size: 13px; text-align: center; 
 <body>
 <main>
 <header>
-  <a class="brand" href="${homeHref}"><span class="brand-mark">S</span>Serein</a>
+  <a class="brand" href="${homeHref}"><span class="brand-mark">D</span>Duskfern</a>
   <nav>${nav}</nav>
 </header>
 <section class="card">${body}</section>
-<footer>© 2026 Serein · MIT License · Audio CC0 1.0</footer>
+<footer>© 2026 Duskfern · MIT License · Audio CC0 1.0</footer>
 </main>
 </body>
 </html>
@@ -132,7 +132,7 @@ mkdirSync(outDir, { recursive: true });
 const indexCards = locales
   .map(
     (locale) =>
-      `<a href="./${locale.id}/">${locale.label}<span>Serein legal &amp; support</span></a>`,
+      `<a href="./${locale.id}/">${locale.label}<span>Duskfern legal &amp; support</span></a>`,
   )
   .join('\n');
 writeFileSync(
@@ -140,10 +140,10 @@ writeFileSync(
   layout({
     locale: 'en',
     dir: 'ltr',
-    title: 'Serein Legal & Support',
+    title: 'Duskfern Legal & Support',
     homeHref: './',
     nav: '',
-    body: `<h1>Serein Legal &amp; Support</h1><p>Choose your language to read the privacy policy, terms of use, and support pages for Serein.</p><div class="langs">${indexCards}</div>`,
+    body: `<h1>Duskfern Legal &amp; Support</h1><p>Choose your language to read the privacy policy, terms of use, and support pages for Duskfern.</p><div class="langs">${indexCards}</div>`,
   }),
 );
 
@@ -160,7 +160,7 @@ for (const locale of locales) {
   const localeHtml = pages
     .map(
       (page) =>
-        `<a href="../${page}/">${escapeHtml(pageTitles[locale.id][page])}<span>Serein</span></a>`,
+        `<a href="../${page}/">${escapeHtml(pageTitles[locale.id][page])}<span>Duskfern</span></a>`,
     )
     .join('\n');
   writeFileSync(
@@ -168,10 +168,10 @@ for (const locale of locales) {
     layout({
       locale: locale.id,
       dir: locale.dir,
-      title: 'Serein Legal & Support',
+      title: 'Duskfern Legal & Support',
       homeHref: './',
       nav: navLinks,
-      body: `<h1>Serein</h1><p>${locale.id === 'tr' ? 'Yasal ve destek sayfaları' : locale.id === 'de' ? 'Rechtliches und Support' : locale.id === 'fr' ? 'Mentions légales et assistance' : locale.id === 'ar' ? 'الصفحات القانونية والدعم' : 'Legal and support pages'}</p><div class="langs">${localeHtml}</div>`,
+      body: `<h1>Duskfern</h1><p>${locale.id === 'tr' ? 'Yasal ve destek sayfaları' : locale.id === 'de' ? 'Rechtliches und Support' : locale.id === 'fr' ? 'Mentions légales et assistance' : locale.id === 'ar' ? 'الصفحات القانونية والدعم' : 'Legal and support pages'}</p><div class="langs">${localeHtml}</div>`,
     }),
   );
   for (const page of pages) {

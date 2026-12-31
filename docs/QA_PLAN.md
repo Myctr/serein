@@ -1,4 +1,4 @@
-# Serein QA Plan
+# Duskfern QA Plan
 
 This plan separates checks that can run automatically in CI or on a workstation
 from device/store checks that require a person with signing credentials and
@@ -39,10 +39,9 @@ maestro test --udid <device-id> .maestro/rtl-language-flow.yaml
 maestro test --udid <device-id> .maestro/timer-background-flow.yaml
 ```
 
-The first two flows also write screenshots under `docs/qa/screenshots/` when
-run with the repository root as working directory (use `--test-output-dir` and
-copy `takeScreenshot/` artifacts when running in CI-like temporary folders).
-The latest committed artifacts are under `docs/qa/screenshots/{ios,android}/`.
+The first two flows call `takeScreenshot` after key steps. Screenshots are
+written under the run's `--test-output-dir` (for example
+`<output>/<timestamp>/<flow>/takeScreenshot/...`) and are not committed.
 
 They must run against a **Release** build so the JavaScript bundle and audio are
 embedded and no Metro server is required:
@@ -75,7 +74,7 @@ iOS, system logs / returning to the app confirm playback paused at the deadline.
 
 Android suspends React Native's JS `setTimeout`/`setInterval` callbacks while
 the app is backgrounded. To keep the sleep timer reliable, `PlayerProvider`
-also schedules `modules/serein-sleep-timer`, a local Android Expo module that
+also schedules `modules/duskfern-sleep-timer`, a local Android Expo module that
 posts a native `Handler` callback at the same deadline and sends a media pause
 key to the active `expo-audio` media session. iOS keeps JS timers running while
 background audio is active; its fade-out envelope also runs in the background.

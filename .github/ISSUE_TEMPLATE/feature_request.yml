@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea that helps Serein feel calmer or more useful.
+description: Suggest an idea that helps Duskfern feel calmer or more useful.
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -14,7 +14,7 @@ body:
     id: proposal
     attributes:
       label: Proposed solution
-      description: What would you like Serein to do?
+      description: What would you like Duskfern to do?
     validations:
       required: true
   - type: textarea
@@ -27,5 +27,5 @@ body:
     attributes:
       label: Product guardrails
       options:
-        - label: This keeps Serein offline, ad-free, account-free, and a one-time paid app.
+        - label: This keeps Duskfern offline, ad-free, account-free, and a one-time paid app.
           required: true

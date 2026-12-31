@@ -34,12 +34,12 @@ const config = JSON.parse(
 );
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 
-check(config.name === 'Serein', 'App name is Serein');
-check(config.slug === 'serein', 'Expo slug is serein');
-check(config.scheme === 'serein', 'URL scheme is serein');
+check(config.name === 'Duskfern', 'App name is Duskfern');
+check(config.slug === 'duskfern', 'Expo slug is duskfern');
+check(config.scheme === 'duskfern', 'URL scheme is duskfern');
 check(config.version === '1.0.0', 'Version is 1.0.0');
-check(config.ios?.bundleIdentifier === 'com.myctrdev.serein', 'iOS bundle identifier');
-check(config.android?.package === 'com.myctrdev.serein', 'Android package name');
+check(config.ios?.bundleIdentifier === 'com.myctrdev.duskfern', 'iOS bundle identifier');
+check(config.android?.package === 'com.myctrdev.duskfern', 'Android package name');
 check(String(config.ios?.buildNumber) === '1', 'iOS buildNumber is 1');
 check(Number(config.android?.versionCode) === 1, 'Android versionCode is 1');
 
