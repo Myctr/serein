@@ -42,12 +42,42 @@ Validate everything:
 npm run store:validate
 ```
 
-## Screenshots
+## Submission pack
+
+Paste-ready text files and field-by-field console guides are in
+`store/submission/`:
+
+- `README.md` — index and submission order
+- `APP_STORE_CONNECT.md` — App Store Connect fields, URLs, review notes, checklist
+- `GOOGLE_PLAY_CONSOLE.md` — Play Console fields, translations, testing, release
+- `APP_PRIVACY.md` — Apple “Data Not Collected” answers
+- `DATA_SAFETY.md` — Google Play “No data collected/shared” answers
+- `AGE_RATINGS.md` — Apple 4+ and Google Play Everyone questionnaire answers
+- `REVIEW_NOTES.txt` — paste into App Review Information
+- `SCREENSHOTS.md` — screenshot/graphic mapping and sizes
+- `app-store/<locale>/*.txt` — paste-ready App Store copy
+- `google-play/<locale>/*.txt` — paste-ready Google Play copy
+
+Regenerate the paste-ready text files after editing `store/metadata/*.json`:
+
+```bash
+npm run store:submission
+```
+
+## Screenshots and Play graphics
 
 Generated from `store/metadata/*.json` with:
 
 ```bash
 swift scripts/generate-store-screenshots.swift
+swift scripts/generate-play-graphics.swift
+```
+
+Google Play graphics:
+
+```text
+store/graphics/play-icon-512.png                 512 × 512
+store/graphics/play-feature-graphic-1024x500.jpg 1024 × 500
 ```
 
 Folders:
@@ -88,18 +118,6 @@ after any legal copy change before pasting them into the store consoles.
 
 ## Review notes
 
-```text
-Duskfern is a paid, offline noise app. No account or sign-in is required. No
-third-party ads, analytics, tracking, or ATT prompt are included.
-
-Core flow:
-1. Open Sounds and choose one of nine ambient loops.
-2. Press play, adjust volume, or set a sleep timer from 5 minutes to 8 hours.
-3. Enable Fade out to lower the volume in the final 20 seconds.
-4. Save favorites from the heart icon and reopen recently played sounds.
-5. Change language or theme in Settings.
-
-The app is a one-time paid download; there are no subscriptions and no in-app
-purchases. Audio loops are original CC0 works and fonts are used under the
-Ubuntu Font Licence 1.0 (see NOTICE in the repository).
-```
+The reviewed, paste-ready review notes are in
+`store/submission/REVIEW_NOTES.txt`. They cover the paid/offline/no-login model,
+the core playback + timer flow, on-device privacy, and CC0/UFL licensing.

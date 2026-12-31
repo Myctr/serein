@@ -1,0 +1,34 @@
+Duskfern is a paid, offline ambient-noise app for sleep, focus, and relaxation.
+No account or sign-in is required. No third-party ads, analytics, tracking,
+crash-reporting SDKs, or App Tracking Transparency prompt are included.
+
+Core flow:
+1. Open Sounds and choose one of nine ambient loops (white noise, pink noise,
+   rain, ocean, waterfall, waves, fan, underwater, train).
+2. Press Play. Adjust volume with the slider.
+3. Tap the timer button to choose 5 minutes through 8 hours. Optionally enable
+   Fade out in Settings or on the player to lower volume in the final 20 seconds.
+   Playback continues in the background/locked screen and stops when the timer
+   ends.
+4. Tap the heart to save a favorite; reopen it from the Favorites tab. Recently
+   played sounds appear on the Sounds tab.
+5. Change theme (System/Light/Dark) and language (English, Turkish, German,
+   French, Arabic with RTL) in Settings.
+
+Monetization:
+Duskfern is a one-time paid download. There are no subscriptions, in-app
+purchases, credits, ads, or promotional unlocks. All sounds and features are
+included with the purchase.
+
+Privacy:
+The app works entirely offline. Language, theme, volume, fade-out, selected
+sound, favorites, and recent sounds are stored only in local app storage. No
+data leaves the device.
+
+Content and safety:
+Duskfern is a relaxation/focus tool, not a medical device, and provides no
+diagnosis or treatment. Audio loops are original works dedicated to CC0 1.0;
+fonts are used under the Ubuntu Font Licence 1.0. License details are in NOTICE
+in the public repository.
+
+No demo account is needed. Review contact: myctrdev@gmail.com

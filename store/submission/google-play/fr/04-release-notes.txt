@@ -1,0 +1,1 @@
+Première version de Duskfern : neuf boucles originales, minuterie avec fondu, lecture en arrière-plan, favoris, mode sombre et cinq langues.

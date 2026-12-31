@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - QA tooling: native config checks (`npm run qa:config`), objective audio
   measurements (`npm run qa:audio`), Maestro mobile smoke flows, and QA plan /
   report documentation.
+- Store submission pack (`store/submission/`): paste-ready localized App Store
+  Connect and Google Play text, App Privacy / Data safety / age-rating answers,
+  review notes, screenshot mapping, and the generated Play icon and feature
+  graphic (`store/graphics/`).
 
 ### Fixed
 
