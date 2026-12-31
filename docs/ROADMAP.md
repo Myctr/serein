@@ -23,8 +23,8 @@ shipped product.
 - [x] Add ESLint, typecheck, and Jest scripts with a baseline i18n test.
 - [x] Initial product docs (README, product decisions, roadmap, license).
 - [x] Verify iOS Expo export succeeds.
-- [ ] Upgrade Expo SDK / React Native with `expo-audio` migration (tracked with
-      the audio engine work so the upgrade does not break playback).
+- [x] Upgrade Expo SDK 58 / React Native 0.88 and migrate from `expo-av` to
+      `expo-audio` with background playback configuration.
 
 ## Phase 2 — Modern product UI
 
@@ -39,15 +39,18 @@ shipped product.
 
 ## Phase 3 — Audio engine & background behavior
 
-- [ ] Serialize/cancel in-flight sound loads; remove duplicate initial load.
-- [ ] Migrate to the current Expo audio stack (`expo-audio` / Track Player)
-      alongside the SDK upgrade.
-- [ ] Reliable timer based on wall-clock timestamps; restore after backgrounding.
-- [ ] Fade-out in the final 20–30 seconds.
-- [ ] iOS background audio configuration and Android foreground playback.
-- [ ] Audio focus/ducking for calls, notifications, and other media apps.
-- [ ] Lock-screen / media controls where supported.
-- [ ] Loop seam quality, loudness normalization, and interruption tests.
+- [x] Serialize/cancel in-flight sound loads; remove duplicate initial load.
+- [x] Migrate to the current Expo audio stack (`expo-audio`) alongside the
+      SDK 58 upgrade.
+- [x] Reliable timer based on wall-clock timestamps; restore after backgrounding.
+- [x] Fade-out in the final 20–30 seconds.
+- [x] iOS background audio configuration and Android foreground playback.
+- [x] Audio focus/interruption handling for calls, notifications, and other media apps.
+- [x] Lock-screen / media controls where supported.
+- [ ] Loop seam quality and loudness normalization (content review).
+- [x] Unit tests for wall-clock countdown, fade-out envelope, and audio helpers.
+- [ ] Physical-device interruption tests (calls, notifications, other media apps)
+      remain part of Phase 7 QA.
 
 ## Phase 4 — Content & license compliance
 

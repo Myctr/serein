@@ -7,11 +7,19 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Alert } from 'react-native';
+import { Alert, AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Audio } from 'expo-av';
+import {
+  setAudioModeAsync,
+  useAudioPlayer,
+  useAudioPlayerStatus,
+} from 'expo-audio';
 import { getSoundById, type SoundDefinition } from '../constants/sounds';
-import { audioManager } from '../utils/audio';
+import {
+  CountdownTimer,
+  FADE_OUT_WINDOW_SECONDS,
+  volumeForRemainingTime,
+} from '../utils/audio';
 import { useI18n } from './I18nProvider';
 
 const STORAGE_KEYS = {
@@ -23,6 +31,13 @@ const STORAGE_KEYS = {
 } as const;
 
 const DEFAULT_VOLUME = 0.85;
+
+const LOCK_SCREEN_OPTIONS = {
+  showSeekForward: false,
+  showSeekBackward: false,
+  showNextTrack: false,
+  showPreviousTrack: false,
+};
 
 function parseStringArray(value: string | null): string[] {
   if (!value) return [];
@@ -70,12 +85,26 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
   );
   const [isPlaying, setIsPlaying] = useState(false);
   const isPlayingRef = useRef(false);
+  const pendingPlayRef = useRef(false);
+  const lockScreenActiveRef = useRef(false);
+  const timerRef = useRef(new CountdownTimer());
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recents, setRecents] = useState<string[]>([]);
   const [activeTimer, setActiveTimer] = useState<number | null>(null);
   const [remainingTime, setRemainingTime] = useState(0);
   const [volume, setVolumeState] = useState(DEFAULT_VOLUME);
   const [fadeOut, setFadeOutState] = useState(false);
+
+  const player = useAudioPlayer(null, {
+    updateInterval: 1000,
+    keepAudioSessionActive: true,
+  });
+  const status = useAudioPlayerStatus(player);
+
+  const setPlayingState = useCallback((next: boolean) => {
+    isPlayingRef.current = next;
+    setIsPlaying(next);
+  }, []);
 
   useEffect(() => {
     tRef.current = t;
@@ -85,16 +114,35 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
     isPlayingRef.current = isPlaying;
   }, [isPlaying]);
 
-  // Configure audio mode once.
+  // Configure the audio session: audible in silent mode, exclusive focus,
+  // background playback, and no recording permission requirement.
   useEffect(() => {
-    Audio.setAudioModeAsync({
-      playsInSilentModeIOS: true,
-      staysActiveInBackground: true,
-      shouldDuckAndroid: true,
+    setAudioModeAsync({
+      playsInSilentMode: true,
+      shouldPlayInBackground: true,
+      interruptionMode: 'doNotMix',
+      allowsRecording: false,
     }).catch(() => undefined);
+
+    const timer = timerRef.current;
     return () => {
-      audioManager.cleanup().catch(() => undefined);
+      timer.clear();
+      try {
+        player.clearLockScreenControls();
+      } catch {
+        // Lock-screen controls are best-effort.
+      }
     };
+  }, [player]);
+
+  // Wall-clock timer sync when the app returns from the background.
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') {
+        timerRef.current.sync();
+      }
+    });
+    return () => subscription.remove();
   }, []);
 
   // Hydrate persisted player preferences.
@@ -115,12 +163,9 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
           const parsed = Number(storedVolume);
           if (Number.isFinite(parsed)) {
             setVolumeState(clampVolume(parsed));
-            audioManager.setVolume(clampVolume(parsed)).catch(() => undefined);
           }
         }
-        const storedFade = stored[STORAGE_KEYS.fadeOut] === 'true';
-        setFadeOutState(storedFade);
-        audioManager.setFadeOutEnabled(storedFade);
+        setFadeOutState(stored[STORAGE_KEYS.fadeOut] === 'true');
       })
       .catch(() => undefined)
       .finally(() => {
@@ -131,31 +176,77 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
     };
   }, []);
 
-  // Load the selected sound and preserve playback state when switching.
+  // Load the selected sound once and preserve playback when switching.
   useEffect(() => {
-    if (!hydrated) return undefined;
-    let cancelled = false;
-    const load = async () => {
+    if (!hydrated) return;
+    pendingPlayRef.current = isPlayingRef.current;
+    try {
+      player.replace(selectedSound.soundFile);
+      player.loop = true;
+    } catch (error) {
+      console.error('Error loading sound:', error);
+      pendingPlayRef.current = false;
+      isPlayingRef.current = false;
+      setTimeout(() => setIsPlaying(false), 0);
+      Alert.alert(tRef.current('error'), tRef.current('audio-error'));
+    }
+  }, [hydrated, player, selectedSound.soundFile]);
+
+  // Resume a pending play once the new source is loaded and detect system
+  // interruptions (calls, other apps taking audio focus, unplugged audio).
+  useEffect(() => {
+    if (!hydrated || !status.isLoaded) return;
+    if (pendingPlayRef.current) {
+      pendingPlayRef.current = false;
+      player.play();
+      isPlayingRef.current = true;
+      setIsPlaying(true);
+      return;
+    }
+    if (isPlayingRef.current && !status.playing) {
+      isPlayingRef.current = false;
+      setIsPlaying(false);
+    }
+  }, [hydrated, player, status.isLoaded, status.playing]);
+
+  // Apply base volume and fade-out envelope.
+  useEffect(() => {
+    const remaining = activeTimer
+      ? remainingTime
+      : FADE_OUT_WINDOW_SECONDS + 1;
+    player.volume = volumeForRemainingTime(volume, remaining, fadeOut);
+  }, [activeTimer, fadeOut, player, remainingTime, volume]);
+
+  // Keep lock-screen / media controls active once playback starts.
+  const metadata = useMemo(
+    () => ({
+      title: t(selectedSound.nameKey),
+      artist: 'Serein',
+      albumTitle: t(selectedSound.useCaseKeys[0]),
+    }),
+    [selectedSound, t],
+  );
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    if (!lockScreenActiveRef.current) {
       try {
-        if (audioManager.hasLoadedSound()) {
-          await audioManager.stopSound();
-        }
-        await audioManager.loadSound(selectedSound.soundFile);
-        if (!cancelled && isPlayingRef.current) {
-          await audioManager.playSound();
-        }
-      } catch (error) {
-        console.error('Error loading sound:', error);
-        if (!cancelled) {
-          Alert.alert(tRef.current('error'), tRef.current('audio-error'));
-        }
+        player.setActiveForLockScreen(true, metadata, LOCK_SCREEN_OPTIONS);
+        lockScreenActiveRef.current = true;
+      } catch {
+        // Lock-screen controls are best-effort.
       }
-    };
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [hydrated, selectedSound.soundFile]);
+    }
+  }, [isPlaying, metadata, player]);
+
+  useEffect(() => {
+    if (!lockScreenActiveRef.current) return;
+    try {
+      player.updateLockScreenMetadata(metadata);
+    } catch {
+      // Lock-screen metadata is best-effort.
+    }
+  }, [metadata, player]);
 
   const selectSound = useCallback((sound: SoundDefinition) => {
     setSelectedSound(sound);
@@ -173,25 +264,29 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
   }, []);
 
   const togglePlayPause = useCallback(async () => {
-    if (!audioManager.hasLoadedSound()) return;
     try {
       if (isPlayingRef.current) {
-        await audioManager.pauseSound();
-        setIsPlaying(false);
+        pendingPlayRef.current = false;
+        setPlayingState(false);
+        player.pause();
       } else {
-        await audioManager.playSound();
-        setIsPlaying(true);
+        setPlayingState(true);
+        if (status.isLoaded) {
+          player.play();
+        } else {
+          pendingPlayRef.current = true;
+        }
       }
     } catch (error) {
       console.error('Error toggling playback:', error);
+      setPlayingState(false);
       Alert.alert(tRef.current('error'), tRef.current('audio-error'));
     }
-  }, []);
+  }, [player, setPlayingState, status.isLoaded]);
 
   const setVolume = useCallback((next: number) => {
     const clamped = clampVolume(next);
     setVolumeState(clamped);
-    audioManager.setVolume(clamped).catch(() => undefined);
     AsyncStorage.setItem(STORAGE_KEYS.volume, String(clamped)).catch(
       () => undefined,
     );
@@ -199,38 +294,33 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
 
   const setFadeOut = useCallback((enabled: boolean) => {
     setFadeOutState(enabled);
-    audioManager.setFadeOutEnabled(enabled);
     AsyncStorage.setItem(STORAGE_KEYS.fadeOut, String(enabled)).catch(
       () => undefined,
     );
   }, []);
 
-  const setTimer = useCallback((minutes: number | null) => {
-    if (minutes === null) {
-      audioManager.clearTimer();
-      setActiveTimer(null);
-      setRemainingTime(0);
-      return;
-    }
-    setActiveTimer(minutes);
-    setRemainingTime(minutes * 60);
-    audioManager.setTimer(
-      minutes,
-      () => {
-        setIsPlaying(false);
+  const setTimer = useCallback(
+    (minutes: number | null) => {
+      if (minutes === null) {
+        timerRef.current.clear();
         setActiveTimer(null);
         setRemainingTime(0);
-        Alert.alert(
-          tRef.current('timer-ended'),
-          tRef.current('session-ended'),
-        );
-      },
-      (remaining) => setRemainingTime(remaining),
-    );
-    if (isPlayingRef.current) {
-      audioManager.playSound().catch(() => undefined);
-    }
-  }, []);
+        return;
+      }
+      setActiveTimer(minutes);
+      timerRef.current.start(minutes, {
+        onTick: (remaining) => setRemainingTime(remaining),
+        onComplete: () => {
+          player.pause();
+          setPlayingState(false);
+          setActiveTimer(null);
+          setRemainingTime(0);
+          Alert.alert(tRef.current('timer-ended'), tRef.current('session-ended'));
+        },
+      });
+    },
+    [player, setPlayingState],
+  );
 
   const toggleFavorite = useCallback((soundId: string) => {
     setFavorites((current) => {

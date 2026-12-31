@@ -34,7 +34,7 @@ export default function TabsLayout() {
         options={{
           title: t('tab-sounds'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="musical-notes-outline" size={size} color={color} />
+            <Ionicons name="musical-notes-outline" size={size} color={color as string} />
           ),
         }}
       />
@@ -43,7 +43,7 @@ export default function TabsLayout() {
         options={{
           title: t('tab-favorites'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="heart-outline" size={size} color={color} />
+            <Ionicons name="heart-outline" size={size} color={color as string} />
           ),
         }}
       />
@@ -52,7 +52,7 @@ export default function TabsLayout() {
         options={{
           title: t('tab-settings'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="options-outline" size={size} color={color} />
+            <Ionicons name="options-outline" size={size} color={color as string} />
           ),
         }}
       />
