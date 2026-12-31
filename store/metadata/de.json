@@ -1,0 +1,64 @@
+{
+  "locale": "de",
+  "appName": "Serein",
+  "subtitle": "Ruhige Klänge für Schlaf",
+  "shortDescription": "Offline-Weißes Rauschen, Regen, Ozean und Fokus-Klänge mit Schlaf-Timer.",
+  "promotionalText": "Eine ruhige Offline-Klang-App für Schlaf, Fokus und Entspannung. Neun Ambient-Schleifen, zuverlässiger Timer, keine Werbung.",
+  "fullDescription": "Serein hilft dir mit neun sorgfältig gestalteten Umgebungsklängen beim Runterkommen, Fokussieren und Einschlafen.\n\nWähle Weißes Rauschen, Rosa Rauschen, Regen, Ozean, Wasserfall, Wellen, Ventilator, Unterwasser oder Zug. Jeder Klang ist eine originale, nahtlose 60-Sekunden-Schleife, die ohne Internetverbindung abspielt.\n\nSCHLAF- UND FOKUS-WERKZEUGE\n• Schlaf-Timer von 5 Minuten bis 8 Stunden, auch im Hintergrund zuverlässig\n• Optionales Ausblenden, das die Lautstärke vor Timer-Ende sanft senkt\n• Hintergrundwiedergabe mit Sperrbildschirm- und Mediensteuerung\n• Lautstärkeregelung und ruhiger, ablenkungsfreier Player\n\nDEIN RAUM\n• Klänge nach Stimmung durchsuchen und filtern\n• Favoriten speichern und zuletzt Gespieltes schnell wiederfinden\n• Helles, dunkles und System-Design\n• Englisch, Türkisch, Deutsch, Französisch und Arabisch mit RTL-Unterstützung\n\nPRIVAT GEDACHT\nSerein funktioniert offline. Kein Konto, keine Werbung, kein Tracking, keine Analyse. Einstellungen und Favoriten bleiben auf deinem Gerät.\n\nEIN FAIRER PREIS\nSerein ist eine kostenpflichtige App ohne Abos und ohne In-App-Käufe. Einmal bezahlen und alle Klänge nutzen.\n\nHinweis: Serein ist ein Werkzeug zur Entspannung und Konzentration, kein Medizinprodukt. Nutze es nicht so laut, dass du wichtige Geräusche nicht mehr hörst.",
+  "keywords": "weißes rauschen,schlaf,fokus,regen,ozean,entspannung,ambient,offline",
+  "releaseNotes": "Erste Serein-Version: neun originale Ambient-Schleifen, Schlaf-Timer mit Ausblenden, Hintergrundwiedergabe, Favoriten, Dunkelmodus und fünf Sprachen.",
+  "supportUrl": "https://myctr.github.io/serein/de/support/",
+  "marketingUrl": "https://myctr.github.io/serein/",
+  "privacyPolicyUrl": "https://myctr.github.io/serein/de/privacy/",
+  "termsUrl": "https://myctr.github.io/serein/de/terms/",
+  "category": "Health & Fitness",
+  "secondaryCategory": "Lifestyle",
+  "priceUSD": 3.99,
+  "hasInAppPurchases": false,
+  "hasAccounts": false,
+  "privacyLabel": "Data Not Collected",
+  "ageRating": "4+",
+  "screenshots": [
+    {
+      "id": "library",
+      "eyebrow": "DEINE KLANGBIBLIOTHEK",
+      "title": "Neun ruhige Klänge.\nEin stiller Ort.",
+      "body": "Weißes Rauschen, Regen, Ozean, Wellen, Ventilator und mehr — alles offline.",
+      "cardTitle": "Klänge",
+      "cardSubtitle": "Wähle deine Ruhe",
+      "items": [
+        "Regen",
+        "Ozean",
+        "Weißes Rauschen",
+        "Ventilator"
+      ]
+    },
+    {
+      "id": "player",
+      "eyebrow": "SCHLAF NACH DEINEN REGELN",
+      "title": "Zuverlässiger Timer.\nSanftes Ausblenden.",
+      "body": "Spielt im Hintergrund und blendet vor Timer-Ende sanft aus.",
+      "cardTitle": "Regen",
+      "cardSubtitle": "Schlaf-Timer · 45:00",
+      "items": [
+        "Ausblenden an",
+        "Lautstärke 80 %",
+        "Hintergrundwiedergabe"
+      ]
+    },
+    {
+      "id": "privacy",
+      "eyebrow": "PRIVAT GEDACHT",
+      "title": "Keine Werbung. Keine Konten.\nKein Tracking.",
+      "body": "Einmalige kostenpflichtige App. Klänge und Einstellungen bleiben auf deinem Gerät.",
+      "cardTitle": "Privat gedacht",
+      "cardSubtitle": "Deine Daten bleiben bei dir",
+      "items": [
+        "Offline-Wiedergabe",
+        "Keine Werbung oder Tracking",
+        "Keine Konten",
+        "Einmalkauf"
+      ]
+    }
+  ]
+}

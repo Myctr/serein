@@ -12,7 +12,9 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "legal:build": "node scripts/generate-legal-site.mjs",
+    "store:validate": "node scripts/validate-store-metadata.mjs"
   },
   "jest": {
     "preset": "jest-expo"

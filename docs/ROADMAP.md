@@ -10,7 +10,7 @@ shipped product.
 - [x] Paid-app model (no subscriptions/credits/IAP/login/ads).
 - [x] Open-source license choice (MIT).
 - [x] Initial store category, age-rating, and privacy plan.
-- [ ] Audio and font license inventory.
+- [x] Audio and font license inventory (`docs/ASSET_LICENSES.md`).
 
 ## Phase 1 — Project cleanup & foundation
 
@@ -65,13 +65,13 @@ shipped product.
 
 ## Phase 5 — Store & legal package
 
-- [ ] Privacy policy, terms/EULA, and support page.
-- [ ] App Store Connect and Play Console listing copy and screenshots
-      (iPhone 6.9", Dynamic Island medium, 13" iPad).
-- [ ] Confirm paid pricing in both stores; no IAP products needed.
-- [ ] Privacy: Data Not Collected; no login/demo account.
-- [ ] `eas.json`, signing setup, build/version numbers, release checklist.
-- [ ] TestFlight / Play internal testing and review submission.
+- [x] Privacy policy, terms/EULA, and support page (`legal/`, `legal-site/`).
+- [x] App Store Connect and Play Console listing copy and screenshots
+      (iPhone 6.9", Dynamic Island medium, 13" iPad, Android).
+- [x] Confirm paid pricing in both stores; no IAP products needed.
+- [x] Privacy: Data Not Collected; no login/demo account.
+- [x] `eas.json`, signing setup, build/version numbers, release checklist.
+- [ ] TestFlight / Play internal testing and review submission (manual store account step).
 
 ## Phase 6 — Open-source repository metadata
 
