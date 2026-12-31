@@ -23,8 +23,15 @@ export const timerOptions = [
 ];
 
 export const formatTime = (seconds: number): string => {
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
+  const safeSeconds = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(safeSeconds / 3600);
+  const minutes = Math.floor((safeSeconds % 3600) / 60);
+  const remainingSeconds = safeSeconds % 60;
+  if (hours > 0) {
+    return `${hours}:${minutes.toString().padStart(2, "0")}:${remainingSeconds
+      .toString()
+      .padStart(2, "0")}`;
+  }
   return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
 };
 
@@ -35,6 +42,9 @@ class AudioManager {
     null;
   private timerInterval: NodeJS.Timeout | null = null;
   private timerCompletionCallback: (() => void) | null = null;
+  private baseVolume = 0.85;
+  private fadeOutEnabled = false;
+  private readonly fadeOutWindowSeconds = 20;
 
   async loadSound(soundFile: any): Promise<void> {
     try {
@@ -46,7 +56,7 @@ class AudioManager {
         {
           isLooping: true,
           shouldPlay: false,
-          volume: 1.0,
+          volume: this.baseVolume,
           progressUpdateIntervalMillis: 1000,
           positionMillis: 0,
         },
@@ -102,10 +112,28 @@ class AudioManager {
         if (status.isLoaded) {
           await this.sound.stopAsync();
           await this.sound.setPositionAsync(0);
+          await this.sound.setVolumeAsync(this.baseVolume);
         }
       }
     } catch (error) {
       console.error("Error stopping sound:", error);
+    }
+  }
+
+  async setVolume(volume: number): Promise<void> {
+    this.baseVolume = Math.max(0, Math.min(1, volume));
+    if (!this.sound) return;
+    try {
+      await this.sound.setVolumeAsync(this.baseVolume);
+    } catch (error) {
+      console.error("Error setting volume:", error);
+    }
+  }
+
+  setFadeOutEnabled(enabled: boolean): void {
+    this.fadeOutEnabled = enabled;
+    if (!enabled && this.sound) {
+      this.sound.setVolumeAsync(this.baseVolume).catch(() => undefined);
     }
   }
 
@@ -185,6 +213,7 @@ class AudioManager {
     if (this.timer?.timeoutId) {
       clearTimeout(this.timer.timeoutId as NodeJS.Timeout);
       this.clearTimerInterval();
+      this.sound?.setVolumeAsync(this.baseVolume).catch(() => undefined);
 
       if (this.timer.endTime) {
         this.timer.pausedAt = Date.now();
@@ -206,12 +235,21 @@ class AudioManager {
     }
 
     this.timerInterval = setInterval(() => {
-      if (this.timer?.endTime && this.timerUpdateCallback) {
+      if (this.timer?.endTime) {
         const remaining = Math.max(
           0,
           Math.ceil((this.timer.endTime - Date.now()) / 1000)
         );
-        this.timerUpdateCallback(remaining);
+        if (this.timerUpdateCallback) {
+          this.timerUpdateCallback(remaining);
+        }
+        if (this.fadeOutEnabled && this.sound && remaining <= this.fadeOutWindowSeconds) {
+          const fadeVolume = Math.max(
+            0.02,
+            this.baseVolume * (remaining / this.fadeOutWindowSeconds)
+          );
+          this.sound.setVolumeAsync(fadeVolume).catch(() => undefined);
+        }
       }
     }, 1000) as unknown as NodeJS.Timeout;
   }
@@ -228,6 +266,7 @@ class AudioManager {
       clearTimeout(this.timer.timeoutId);
     }
     this.clearTimerInterval();
+    this.sound?.setVolumeAsync(this.baseVolume).catch(() => undefined);
     if (this.timerUpdateCallback) {
       this.timerUpdateCallback(0);
     }
@@ -242,6 +281,8 @@ class AudioManager {
       await this.sound.unloadAsync();
       this.sound = null;
     }
+    this.baseVolume = 0.85;
+    this.fadeOutEnabled = false;
   }
 
   hasLoadedSound(): boolean {

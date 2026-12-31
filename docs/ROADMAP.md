@@ -28,14 +28,14 @@ shipped product.
 
 ## Phase 2 — Modern product UI
 
-- [ ] Design system tokens: colors, typography, spacing, radii, shadows.
-- [ ] Light/dark theme and responsive tablet layout.
-- [ ] Tab architecture: Sounds, Favorites, Settings.
-- [ ] Sounds library with search, categories, and featured cards.
-- [ ] Player screen: large play/pause, volume, timer, fade-out control.
-- [ ] Favorites persistence and recently played.
-- [ ] About/Settings: language, theme, licenses, privacy, support.
-- [ ] Accessibility pass: labels, focus order, contrast, dynamic type, RTL.
+- [x] Design system tokens: colors, typography, spacing, radii, shadows.
+- [x] Light/dark theme and responsive tablet layout.
+- [x] Tab architecture: Sounds, Favorites, Settings.
+- [x] Sounds library with search, categories, and featured cards.
+- [x] Player screen: large play/pause, volume, timer, fade-out control.
+- [x] Favorites persistence and recently played.
+- [x] About/Settings: language, theme, licenses, privacy, support.
+- [x] Accessibility pass: labels, focus order, contrast, dynamic type, RTL.
 
 ## Phase 3 — Audio engine & background behavior
 

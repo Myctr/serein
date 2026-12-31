@@ -94,6 +94,63 @@ interface Translations {
     "session-ended": string;
     error: string;
     "audio-error": string;
+    "tab-sounds": string;
+    "tab-favorites": string;
+    "tab-settings": string;
+    "search-placeholder": string;
+    "categories": string;
+    "category-all": string;
+    "category-noise": string;
+    "category-nature": string;
+    "category-ambient": string;
+    "featured": string;
+    "all-sounds": string;
+    "favorites": string;
+    "favorites-empty-title": string;
+    "favorites-empty-body": string;
+    "browse-sounds": string;
+    "recently-played": string;
+    "no-results": string;
+    "no-results-body": string;
+    "settings": string;
+    "appearance": string;
+    "theme": string;
+    "theme-system": string;
+    "theme-light": string;
+    "theme-dark": string;
+    "language": string;
+    "change-language": string;
+    "playback": string;
+    "fade-out": string;
+    "fade-out-description": string;
+    "about-body": string;
+    "version": string;
+    "privacy": string;
+    "privacy-body": string;
+    "licenses": string;
+    "licenses-body": string;
+    "open-source": string;
+    "open-source-body": string;
+    "now-playing": string;
+    "timer": string;
+    "timer-off": string;
+    "volume": string;
+    "fade-out-on": string;
+    "fade-out-off": string;
+    "add-to-favorites": string;
+    "remove-from-favorites": string;
+    "play": string;
+    "pause": string;
+    "back": string;
+    "timer-5": string;
+    "timer-15": string;
+    "timer-30": string;
+    "timer-45": string;
+    "timer-60": string;
+    "timer-120": string;
+    "timer-180": string;
+    "timer-300": string;
+    "timer-480": string;
   };
 }
 
@@ -151,6 +208,64 @@ export const translations: Translations = {
     "session-ended": "Your sound session has ended.",
     error: "Error",
     "audio-error": "Failed to initialize audio. Please restart the app.",
+    "tab-sounds": "Sounds",
+    "tab-favorites": "Favorites",
+    "tab-settings": "Settings",
+    "search-placeholder": "Search sounds",
+    "categories": "Browse by mood",
+    "category-all": "All",
+    "category-noise": "Noise",
+    "category-nature": "Nature",
+    "category-ambient": "Ambient",
+    "featured": "Featured",
+    "all-sounds": "All sounds",
+    "favorites": "Favorites",
+    "favorites-empty-title": "No favorites yet",
+    "favorites-empty-body": "Tap the heart on a sound to keep it close.",
+    "browse-sounds": "Browse sounds",
+    "recently-played": "Recently played",
+    "no-results": "No sounds found",
+    "no-results-body": "Try another search or category.",
+    "settings": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "theme-system": "System",
+    "theme-light": "Light",
+    "theme-dark": "Dark",
+    "language": "Language",
+    "change-language": "Change",
+    "playback": "Playback",
+    "fade-out": "Fade out",
+    "fade-out-description": "Gently lower the volume before the timer ends.",
+    "about-body": "Serein is a calm, offline noise app for sleep, focus, and relaxation.",
+    "version": "Version {version}",
+    "privacy": "Privacy",
+    "privacy-body": "No accounts, no ads, no tracking. Your preferences stay on this device.",
+    "licenses": "Licenses",
+    "licenses-body": "Audio and fonts are documented in the NOTICE file of the open-source repository.",
+    "open-source": "Open source",
+    "open-source-body": "Serein is free software released under the MIT License.",
+    "now-playing": "Now playing",
+    "timer": "Timer",
+    "timer-off": "No timer",
+    "volume": "Volume",
+    "fade-out-on": "Fade out on",
+    "fade-out-off": "Fade out off",
+    "add-to-favorites": "Add to favorites",
+    "remove-from-favorites": "Remove from favorites",
+    "play": "Play",
+    "pause": "Pause",
+    "back": "Back",
+    "timer-5": "5 min",
+    "timer-15": "15 min",
+    "timer-30": "30 min",
+    "timer-45": "45 min",
+    "timer-60": "1 hour",
+    "timer-120": "2 hours",
+    "timer-180": "3 hours",
+    "timer-300": "5 hours",
+    "timer-480": "8 hours",
+
   },
   tr: {
     "white-noise": "Beyaz Gürültü",
@@ -205,6 +320,64 @@ export const translations: Translations = {
     "session-ended": "Gürültü oturumunuz sona erdi.",
     error: "Hata",
     "audio-error": "Ses başlatılamadı. Lütfen uygulamayı yeniden başlatın.",
+    "tab-sounds": "Sesler",
+    "tab-favorites": "Favoriler",
+    "tab-settings": "Ayarlar",
+    "search-placeholder": "Ses ara",
+    "categories": "Ruh haline göre keşfet",
+    "category-all": "Tümü",
+    "category-noise": "Gürültü",
+    "category-nature": "Doğa",
+    "category-ambient": "Ortam",
+    "featured": "Öne çıkanlar",
+    "all-sounds": "Tüm sesler",
+    "favorites": "Favoriler",
+    "favorites-empty-title": "Henüz favorin yok",
+    "favorites-empty-body": "Bir sesi yakınında tutmak için kalbe dokun.",
+    "browse-sounds": "Seslere göz at",
+    "recently-played": "Son çalınanlar",
+    "no-results": "Ses bulunamadı",
+    "no-results-body": "Başka bir arama veya kategori dene.",
+    "settings": "Ayarlar",
+    "appearance": "Görünüm",
+    "theme": "Tema",
+    "theme-system": "Sistem",
+    "theme-light": "Açık",
+    "theme-dark": "Koyu",
+    "language": "Dil",
+    "change-language": "Değiştir",
+    "playback": "Oynatma",
+    "fade-out": "Karartma",
+    "fade-out-description": "Zamanlayıcı bitmeden sesi yumuşakça azalt.",
+    "about-body": "Serein uyku, odak ve rahatlama için sakin, çevrimdışı bir gürültü uygulamasıdır.",
+    "version": "Sürüm {version}",
+    "privacy": "Gizlilik",
+    "privacy-body": "Hesap yok, reklam yok, takip yok. Tercihlerin bu cihazda kalır.",
+    "licenses": "Lisanslar",
+    "licenses-body": "Sesler ve yazı tipleri açık kaynak deposundaki NOTICE dosyasında belgelenmiştir.",
+    "open-source": "Açık kaynak",
+    "open-source-body": "Serein MIT Lisansı altında yayınlanan özgür yazılımdır.",
+    "now-playing": "Şimdi çalıyor",
+    "timer": "Zamanlayıcı",
+    "timer-off": "Zamanlayıcı yok",
+    "volume": "Ses düzeyi",
+    "fade-out-on": "Karartma açık",
+    "fade-out-off": "Karartma kapalı",
+    "add-to-favorites": "Favorilere ekle",
+    "remove-from-favorites": "Favorilerden çıkar",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "back": "Geri",
+    "timer-5": "5 dk",
+    "timer-15": "15 dk",
+    "timer-30": "30 dk",
+    "timer-45": "45 dk",
+    "timer-60": "1 saat",
+    "timer-120": "2 saat",
+    "timer-180": "3 saat",
+    "timer-300": "5 saat",
+    "timer-480": "8 saat",
+
   },
   de: {
     "white-noise": "Weißes Rauschen",
@@ -260,6 +433,64 @@ export const translations: Translations = {
     error: "Fehler",
     "audio-error":
       "Audio konnte nicht initialisiert werden. Bitte starten Sie die App neu.",
+    "tab-sounds": "Klänge",
+    "tab-favorites": "Favoriten",
+    "tab-settings": "Einstellungen",
+    "search-placeholder": "Klänge suchen",
+    "categories": "Nach Stimmung stöbern",
+    "category-all": "Alle",
+    "category-noise": "Rauschen",
+    "category-nature": "Natur",
+    "category-ambient": "Umgebung",
+    "featured": "Empfohlen",
+    "all-sounds": "Alle Klänge",
+    "favorites": "Favoriten",
+    "favorites-empty-title": "Noch keine Favoriten",
+    "favorites-empty-body": "Tippe auf das Herz, um einen Klang zu speichern.",
+    "browse-sounds": "Klänge entdecken",
+    "recently-played": "Zuletzt gespielt",
+    "no-results": "Keine Klänge gefunden",
+    "no-results-body": "Versuche eine andere Suche oder Kategorie.",
+    "settings": "Einstellungen",
+    "appearance": "Darstellung",
+    "theme": "Design",
+    "theme-system": "System",
+    "theme-light": "Hell",
+    "theme-dark": "Dunkel",
+    "language": "Sprache",
+    "change-language": "Ändern",
+    "playback": "Wiedergabe",
+    "fade-out": "Ausblenden",
+    "fade-out-description": "Lautstärke vor Ablauf des Timers sanft verringern.",
+    "about-body": "Serein ist eine ruhige Offline-Klang-App für Schlaf, Fokus und Entspannung.",
+    "version": "Version {version}",
+    "privacy": "Datenschutz",
+    "privacy-body": "Keine Konten, keine Werbung, kein Tracking. Deine Einstellungen bleiben auf diesem Gerät.",
+    "licenses": "Lizenzen",
+    "licenses-body": "Audio und Schriftarten sind in der NOTICE-Datei des Open-Source-Repositories dokumentiert.",
+    "open-source": "Open Source",
+    "open-source-body": "Serein ist freie Software unter der MIT-Lizenz.",
+    "now-playing": "Läuft gerade",
+    "timer": "Timer",
+    "timer-off": "Kein Timer",
+    "volume": "Lautstärke",
+    "fade-out-on": "Ausblenden an",
+    "fade-out-off": "Ausblenden aus",
+    "add-to-favorites": "Zu Favoriten hinzufügen",
+    "remove-from-favorites": "Aus Favoriten entfernen",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "back": "Zurück",
+    "timer-5": "5 Min.",
+    "timer-15": "15 Min.",
+    "timer-30": "30 Min.",
+    "timer-45": "45 Min.",
+    "timer-60": "1 Stunde",
+    "timer-120": "2 Stunden",
+    "timer-180": "3 Stunden",
+    "timer-300": "5 Stunden",
+    "timer-480": "8 Stunden",
+
   },
   fr: {
     "white-noise": "Bruit Blanc",
@@ -315,6 +546,64 @@ export const translations: Translations = {
     error: "Erreur",
     "audio-error":
       "Impossible d'initialiser l'audio. Veuillez redémarrer l'application.",
+    "tab-sounds": "Sons",
+    "tab-favorites": "Favoris",
+    "tab-settings": "Réglages",
+    "search-placeholder": "Rechercher un son",
+    "categories": "Par ambiance",
+    "category-all": "Tous",
+    "category-noise": "Bruit",
+    "category-nature": "Nature",
+    "category-ambient": "Ambiant",
+    "featured": "Sélection",
+    "all-sounds": "Tous les sons",
+    "favorites": "Favoris",
+    "favorites-empty-title": "Aucun favori",
+    "favorites-empty-body": "Touchez le cœur d’un son pour le retrouver ici.",
+    "browse-sounds": "Parcourir les sons",
+    "recently-played": "Récemment écoutés",
+    "no-results": "Aucun son trouvé",
+    "no-results-body": "Essayez une autre recherche ou catégorie.",
+    "settings": "Réglages",
+    "appearance": "Apparence",
+    "theme": "Thème",
+    "theme-system": "Système",
+    "theme-light": "Clair",
+    "theme-dark": "Sombre",
+    "language": "Langue",
+    "change-language": "Changer",
+    "playback": "Lecture",
+    "fade-out": "Fondu",
+    "fade-out-description": "Baisser doucement le volume avant la fin de la minuterie.",
+    "about-body": "Serein est une application de sons calme et hors ligne pour le sommeil, la concentration et la détente.",
+    "version": "Version {version}",
+    "privacy": "Confidentialité",
+    "privacy-body": "Pas de compte, pas de publicité, pas de suivi. Vos préférences restent sur cet appareil.",
+    "licenses": "Licences",
+    "licenses-body": "Les sons et polices sont documentés dans le fichier NOTICE du dépôt open source.",
+    "open-source": "Open source",
+    "open-source-body": "Serein est un logiciel libre publié sous licence MIT.",
+    "now-playing": "En cours",
+    "timer": "Minuterie",
+    "timer-off": "Sans minuterie",
+    "volume": "Volume",
+    "fade-out-on": "Fondu activé",
+    "fade-out-off": "Fondu désactivé",
+    "add-to-favorites": "Ajouter aux favoris",
+    "remove-from-favorites": "Retirer des favoris",
+    "play": "Lire",
+    "pause": "Pause",
+    "back": "Retour",
+    "timer-5": "5 min",
+    "timer-15": "15 min",
+    "timer-30": "30 min",
+    "timer-45": "45 min",
+    "timer-60": "1 heure",
+    "timer-120": "2 heures",
+    "timer-180": "3 heures",
+    "timer-300": "5 heures",
+    "timer-480": "8 heures",
+
   },
   ar: {
     "white-noise": "الضوضاء البيضاء",
@@ -369,12 +658,73 @@ export const translations: Translations = {
     "session-ended": "انتهت جلسة الضوضاء الخاصة بك.",
     error: "خطأ",
     "audio-error": "فشل في تهيئة الصوت. يرجى إعادة تشغيل التطبيق.",
+    "tab-sounds": "الأصوات",
+    "tab-favorites": "المفضلة",
+    "tab-settings": "الإعدادات",
+    "search-placeholder": "ابحث عن صوت",
+    "categories": "حسب المزاج",
+    "category-all": "الكل",
+    "category-noise": "ضوضاء",
+    "category-nature": "طبيعة",
+    "category-ambient": "محيط",
+    "featured": "مختارة",
+    "all-sounds": "كل الأصوات",
+    "favorites": "المفضلة",
+    "favorites-empty-title": "لا توجد مفضلات بعد",
+    "favorites-empty-body": "اضغط على القلب بجانب أي صوت لحفظه هنا.",
+    "browse-sounds": "تصفح الأصوات",
+    "recently-played": "شوهدت مؤخرًا",
+    "no-results": "لم يتم العثور على أصوات",
+    "no-results-body": "جرّب بحثًا أو فئة أخرى.",
+    "settings": "الإعدادات",
+    "appearance": "المظهر",
+    "theme": "السمة",
+    "theme-system": "النظام",
+    "theme-light": "فاتح",
+    "theme-dark": "داكن",
+    "language": "اللغة",
+    "change-language": "تغيير",
+    "playback": "التشغيل",
+    "fade-out": "التلاشي",
+    "fade-out-description": "خفّض مستوى الصوت تدريجيًا قبل انتهاء المؤقت.",
+    "about-body": "Serein تطبيق أصوات هادئ يعمل دون اتصال للنوم والتركيز والاسترخاء.",
+    "version": "الإصدار {version}",
+    "privacy": "الخصوصية",
+    "privacy-body": "لا حسابات ولا إعلانات ولا تتبع. تبقى تفضيلاتك على هذا الجهاز.",
+    "licenses": "التراخيص",
+    "licenses-body": "يتم توثيق الصوت والخطوط في ملف NOTICE داخل المستودع مفتوح المصدر.",
+    "open-source": "مفتوح المصدر",
+    "open-source-body": "Serein برنامج حر منشور تحت ترخيص MIT.",
+    "now-playing": "يُشغّل الآن",
+    "timer": "المؤقت",
+    "timer-off": "بدون مؤقت",
+    "volume": "مستوى الصوت",
+    "fade-out-on": "التلاشي مفعّل",
+    "fade-out-off": "التلاشي متوقف",
+    "add-to-favorites": "إضافة إلى المفضلة",
+    "remove-from-favorites": "إزالة من المفضلة",
+    "play": "تشغيل",
+    "pause": "إيقاف",
+    "back": "رجوع",
+    "timer-5": "5 د",
+    "timer-15": "15 د",
+    "timer-30": "30 د",
+    "timer-45": "45 د",
+    "timer-60": "ساعة",
+    "timer-120": "ساعتان",
+    "timer-180": "3 ساعات",
+    "timer-300": "5 ساعات",
+    "timer-480": "8 ساعات",
+
   },
 };
 
+export type TranslationKey = keyof Translations["en"];
+export type TranslationParams = Record<string, string | number>;
+
 export const getTranslation = (
   languageId: string,
-  key: keyof Translations["en"]
+  key: TranslationKey
 ): string => {
   return translations[languageId]?.[key] || translations["en"][key];
 };
