@@ -1,13 +1,14 @@
 import React from 'react';
-import { Platform } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../state/ThemeProvider';
 import { useI18n } from '../../state/I18nProvider';
 
 export default function TabsLayout() {
   const { colors } = useTheme();
   const { t } = useI18n();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -18,9 +19,9 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.tabBar,
           borderTopColor: colors.border,
-          height: Platform.OS === 'ios' ? 84 : 64,
+          height: 52 + insets.bottom,
           paddingTop: 6,
-          paddingBottom: Platform.OS === 'ios' ? 24 : 8,
+          paddingBottom: Math.max(insets.bottom, 8),
         },
         tabBarLabelStyle: {
           fontFamily: 'Ubuntu-Medium',
@@ -32,6 +33,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
+          tabBarButtonTestID: 'tab-sounds',
           title: t('tab-sounds'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="musical-notes-outline" size={size} color={color as string} />
@@ -41,6 +43,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="favorites"
         options={{
+          tabBarButtonTestID: 'tab-favorites',
           title: t('tab-favorites'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="heart-outline" size={size} color={color as string} />
@@ -50,6 +53,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="settings"
         options={{
+          tabBarButtonTestID: 'tab-settings',
           title: t('tab-settings'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="options-outline" size={size} color={color as string} />

@@ -56,6 +56,7 @@ export function LanguageSheet({ visible, onClose }: LanguageSheetProps) {
                   onClose();
                 }}
                 accessibilityRole="radio"
+                accessibilityLabel={item.nativeName}
                 accessibilityState={{ selected }}
                 style={[
                   styles.option,
@@ -81,6 +82,7 @@ export function LanguageSheet({ visible, onClose }: LanguageSheetProps) {
           <Pressable
             onPress={onClose}
             accessibilityRole="button"
+            accessibilityLabel={t('cancel')}
             style={[styles.cancel, { backgroundColor: colors.surfaceMuted }]}
           >
             <AppText variant="bodyStrong">{t('cancel')}</AppText>

@@ -1,0 +1,21 @@
+appId: com.myctrdev.serein
+name: Serein background timer setup
+tags:
+  - timer
+---
+# Starts a fresh 5-minute timer and sends the app to the background. After the
+# flow ends, wait ~5 minutes and inspect the device (see docs/QA_PLAN.md).
+- launchApp:
+    clearState: true
+- assertVisible: "Featured"
+- tapOn: "Search sounds"
+- inputText: "wheel"
+- tapOn: "Train.*Travel ambiance"
+- assertVisible: "No timer"
+- tapOn: "No timer"
+- assertVisible: "Set Timer"
+- tapOn: "5 min"
+- assertVisible: "Timer.*"
+- tapOn: "Play"
+- assertVisible: "Pause"
+- pressKey: Home

@@ -8,8 +8,8 @@ must be completed by an operator with access to the store accounts.
 
 - [x] Privacy policy, terms/EULA, and support written in five languages (`legal/`).
 - [x] Static legal site generated (`legal-site/` via `npm run legal:build`).
-- [ ] Deploy `legal-site/` to GitHub Pages (or another HTTPS host).
-- [ ] Confirm the live URLs match `store/metadata/*.json`:
+- [x] Deploy `legal-site/` to GitHub Pages via `.github/workflows/deploy-legal-site.yml`.
+- [x] Confirm the live URLs match `store/metadata/*.json`:
       `https://myctr.github.io/serein/{locale}/{privacy,terms,support}/`.
 - [ ] Human/legal review of the final legal copy and jurisdiction details.
 

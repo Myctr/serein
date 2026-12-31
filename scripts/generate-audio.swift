@@ -319,7 +319,7 @@ do {
     let totalSeconds = Double(totalSamples) / sampleRate
     var cycle = 0.0
     while cycle < totalSeconds {
-        for (offset, gain) in [(0.0, 0.34), (0.105, 0.22)] {
+        for (offset, gain) in [(0.0, 0.20), (0.105, 0.13)] {
             let start = Int((cycle + offset) * sampleRate)
             let length = min(Int(0.075 * sampleRate), totalSamples - start)
             if length > 0 {

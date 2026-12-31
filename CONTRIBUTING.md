@@ -26,15 +26,20 @@ npm run start
 Useful checks before opening a pull request:
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
-npm run store:validate
-npm run legal:build
+npm run verify
+```
+
+That runs lint, typecheck, Jest, store metadata validation, legal-site
+generation, and native config QA. On macOS, audio QA is also available:
+
+```bash
+npm run qa:audio
 ```
 
 If you change the legal pages or screenshots, commit the generated files as
 well (`legal-site/` and `store/screenshots/`) so the repository is reproducible.
+Mobile smoke flows live in `.maestro/`; see [docs/QA_PLAN.md](docs/QA_PLAN.md)
+for simulator/emulator commands and the physical-device matrix.
 
 ## Branches and commits
 

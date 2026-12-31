@@ -11,13 +11,14 @@ Store and Google Play — no subscriptions, no credits, no ads, and no account.
 
 ## Features
 
-- 9 carefully selected noise and ambience modes
-- Loop playback with a sleep/focus timer
-- Favorites-ready library foundation
-- 5 languages: English, Turkish, German, French, Arabic (RTL)
-- Lightweight local preferences with AsyncStorage
-- Dark, modern interface built with a reusable design system
-- No tracking, no ads, no third-party accounts
+- Nine original CC0 ambient loops: white noise, pink noise, rain, ocean,
+  waterfall, waves, fan, underwater, and train
+- Seamless loop playback with a wall-clock sleep timer, optional fade-out,
+  background audio, and lock-screen controls
+- Search, mood categories, favorites, and recently played sounds
+- Five languages: English, Turkish, German, French, and Arabic (RTL)
+- Light, dark, and system themes with on-device preferences via AsyncStorage
+- No tracking, no ads, no accounts, no in-app purchases, and no backend
 
 Serein is an open-source project. Contributions, bug reports, and translations
 are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
@@ -38,17 +39,24 @@ or Expo Go.
 ### Checks
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
+npm run verify
 ```
+
+`npm run verify` runs lint, typecheck, Jest, store metadata validation, the
+legal-site build, and native config QA. On macOS, `npm run qa:audio` also
+decodes all nine loops and checks duration, loudness, peak, DC offset, and loop
+boundary continuity. Mobile smoke flows live in `.maestro/`; see
+[docs/QA_PLAN.md](docs/QA_PLAN.md) for the test plan and
+[docs/QA_REPORT.md](docs/QA_REPORT.md) for the latest recorded results.
 
 ## Project structure
 
 ```text
 app/                  Expo Router screens
 components/           Reusable UI components and sheets
-utils/                Audio manager and localization catalog
+modules/              Local native modules (Android reliable sleep timer)
+state/                Player, theme, and localization providers
+utils/                Audio helpers and localization catalog
 assets/audio/         Noise and ambience loops
 assets/fonts/         Ubuntu font family
 assets/images/        Brand icon, splash, and store artwork

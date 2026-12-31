@@ -1,0 +1,67 @@
+appId: com.myctrdev.serein
+name: Serein core playback and persistence smoke test
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Serein"
+- assertVisible: "Featured"
+- assertVisible: "All sounds"
+- takeScreenshot: docs/qa/screenshots/01-sounds-light
+
+# Search narrows the library to one sound.
+- tapOn: "Search sounds"
+- inputText: "wheel"
+- assertVisible: "Train.*Travel ambiance"
+- takeScreenshot: docs/qa/screenshots/02-search-train
+
+# Open the player, start playback, set a timer, and favorite the sound.
+- tapOn: "Train.*Travel ambiance"
+- assertVisible: "Now playing"
+- assertVisible: "No timer"
+- tapOn: "Play"
+- assertVisible: "Pause"
+- tapOn: "No timer"
+- assertVisible: "Set Timer"
+- tapOn: "5 min"
+- assertVisible: "Timer.*"
+- tapOn: "Add to favorites"
+- assertVisible: "Remove from favorites"
+- takeScreenshot: docs/qa/screenshots/03-player-playing-timer
+
+# Return to the library and verify recents + mini player.
+- tapOn: "Back"
+- tapOn: "Close"
+- assertVisible: "Recently played"
+- assertVisible: "Train.*Timer.*"
+- takeScreenshot: docs/qa/screenshots/04-sounds-recents-miniplayer
+
+# Favorites tab contains the saved sound.
+- tapOn:
+    id: "tab-favorites"
+- assertVisible: "Train.*Travel ambiance"
+- assertVisible: "Remove from favorites"
+- takeScreenshot: docs/qa/screenshots/05-favorites
+
+# Settings: switch to dark theme.
+- tapOn:
+    id: "tab-settings"
+- assertVisible: "Appearance"
+- assertVisible: "Language"
+- assertVisible: "Playback"
+- tapOn: "Dark"
+- takeScreenshot: docs/qa/screenshots/06-settings-dark
+
+# Relaunch without clearing state: favorites and theme should persist.
+- stopApp
+- launchApp
+- assertVisible: "Featured"
+- tapOn:
+    id: "tab-favorites"
+- assertVisible: "Train.*Travel ambiance"
+- assertVisible: "Remove from favorites"
+- tapOn:
+    id: "tab-settings"
+- assertVisible: "Appearance"
+- takeScreenshot: docs/qa/screenshots/07-settings-persisted-dark

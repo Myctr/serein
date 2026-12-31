@@ -154,6 +154,11 @@ export default function PlayerScreen() {
             <Pressable
               onPress={() => setTimerOpen(true)}
               accessibilityRole="button"
+              accessibilityLabel={
+                activeTimer
+                  ? `${t('timer')} · ${formatTime(remainingTime)}`
+                  : t('timer-off')
+              }
               style={[
                 styles.timerButton,
                 { backgroundColor: colors.surface, borderColor: colors.border },

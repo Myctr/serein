@@ -1,0 +1,29 @@
+appId: com.myctrdev.serein
+name: Serein Arabic RTL language smoke test
+tags:
+  - rtl
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Featured"
+- tapOn:
+    id: "tab-settings"
+- assertVisible: "Language"
+- tapOn: "Language.*English"
+- assertVisible: "Select Language"
+- takeScreenshot: docs/qa/screenshots/08-language-sheet
+- tapOn: "العربية"
+- assertVisible: "الإعدادات"
+- assertVisible: "المظهر"
+- assertVisible: "اللغة"
+- takeScreenshot: docs/qa/screenshots/09-settings-arabic-immediate
+
+# RTL layout direction is applied after the native restart.
+- stopApp
+- launchApp
+- assertVisible: "مختارة"
+- takeScreenshot: docs/qa/screenshots/10-sounds-arabic-rtl
+- tapOn:
+    id: "tab-settings"
+- assertVisible: "المظهر"
+- takeScreenshot: docs/qa/screenshots/11-settings-arabic-rtl

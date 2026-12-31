@@ -52,6 +52,7 @@ export default function SettingsScreen() {
                   key={option.value}
                   onPress={() => setPreference(option.value)}
                   accessibilityRole="button"
+                  accessibilityLabel={t(option.labelKey)}
                   accessibilityState={{ selected }}
                   style={[
                     styles.themeOption,
@@ -86,6 +87,8 @@ export default function SettingsScreen() {
         <Pressable
           onPress={() => setLanguageOpen(true)}
           accessibilityRole="button"
+          accessibilityLabel={`${t('language')}: ${language.nativeName}`}
+          accessibilityHint={t('change-language')}
           style={[
             styles.row,
             { backgroundColor: colors.surface, borderColor: colors.border },

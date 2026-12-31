@@ -20,49 +20,53 @@ export function MiniPlayer() {
     activeTimer,
     remainingTime,
   } = usePlayer();
+  const statusLabel = activeTimer
+    ? `${t('timer')} · ${formatTime(remainingTime)}`
+    : t('now-playing');
 
   return (
-    <Pressable
-      onPress={() => router.push('/player')}
-      accessibilityRole="button"
-      accessibilityLabel={t('now-playing')}
-      style={({ pressed }) => [
+    <View
+      style={[
         styles.container,
         {
           backgroundColor: colors.surfaceElevated,
           borderColor: colors.border,
           shadowColor: colors.shadow,
-          opacity: pressed ? 0.94 : 1,
         },
       ]}
     >
-      <View
-        style={[
-          styles.icon,
-          { backgroundColor: `${selectedSound.accent}22` },
+      <Pressable
+        onPress={() => router.push('/player')}
+        accessibilityRole="button"
+        accessibilityLabel={`${t(selectedSound.nameKey)}, ${statusLabel}`}
+        style={({ pressed }) => [
+          styles.main,
+          { opacity: pressed ? 0.94 : 1 },
         ]}
       >
-        <Ionicons
-          name={selectedSound.icon}
-          size={22}
-          color={selectedSound.accent}
-        />
-      </View>
-      <View style={styles.copy}>
-        <AppText variant="bodyStrong" numberOfLines={1}>
-          {t(selectedSound.nameKey)}
-        </AppText>
-        <AppText variant="caption" tone="muted" numberOfLines={1}>
-          {activeTimer
-            ? `${t('timer')} · ${formatTime(remainingTime)}`
-            : t('now-playing')}
-        </AppText>
-      </View>
+        <View
+          style={[
+            styles.icon,
+            { backgroundColor: `${selectedSound.accent}22` },
+          ]}
+        >
+          <Ionicons
+            name={selectedSound.icon}
+            size={22}
+            color={selectedSound.accent}
+          />
+        </View>
+        <View style={styles.copy}>
+          <AppText variant="bodyStrong" numberOfLines={1}>
+            {t(selectedSound.nameKey)}
+          </AppText>
+          <AppText variant="caption" tone="muted" numberOfLines={1}>
+            {statusLabel}
+          </AppText>
+        </View>
+      </Pressable>
       <Pressable
-        onPress={(event) => {
-          event.stopPropagation();
-          togglePlayPause().catch(() => undefined);
-        }}
+        onPress={() => togglePlayPause().catch(() => undefined)}
         hitSlop={10}
         accessibilityRole="button"
         accessibilityLabel={isPlaying ? t('pause') : t('play')}
@@ -74,7 +78,7 @@ export function MiniPlayer() {
           color={colors.onAccent}
         />
       </Pressable>
-    </Pressable>
+    </View>
   );
 }
 
@@ -82,14 +86,19 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
     borderWidth: 1,
     borderRadius: radius.xl,
-    padding: spacing.md,
     shadowOpacity: 0.12,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },
     elevation: 6,
+  },
+  main: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
   },
   icon: {
     width: 44,
@@ -108,5 +117,6 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: spacing.md,
   },
 });

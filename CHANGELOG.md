@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Open-source repository polish: contribution guide, code of conduct, security
   policy, issue/PR templates, CI workflow, and legal-site deployment workflow.
+- QA tooling: native config checks (`npm run qa:config`), objective audio
+  measurements (`npm run qa:audio`), Maestro mobile smoke flows, and QA plan /
+  report documentation.
+
+### Fixed
+
+- Declared `expo-asset` and `react-native-worklets` as direct peer dependencies
+  at Expo SDK 58's expected versions, and removed the obsolete `newArchEnabled`
+  flag so `expo-doctor` passes all checks.
+- Rebalanced the train loop's wheel clicks so its loudness matches the other
+  eight loops after peak-limited normalization.
+- Android 17 edge-to-edge tab bar now respects the bottom safe-area inset so
+  labels are no longer covered by the gesture bar.
+- Sound cards and the mini player now keep favorite/play controls as sibling
+  buttons and provide explicit accessibility labels for VoiceOver/TalkBack.
+- Background sleep timer on Android now pauses playback at the deadline through
+  the local `serein-sleep-timer` native module, since React Native JS timers are
+  suspended while the app is backgrounded.
 
 ## [1.0.0] — 2026-12-31
 

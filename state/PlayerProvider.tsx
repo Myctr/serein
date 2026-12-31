@@ -15,6 +15,7 @@ import {
   useAudioPlayerStatus,
 } from 'expo-audio';
 import { getSoundById, type SoundDefinition } from '../constants/sounds';
+import nativeSleepTimer from '../modules/serein-sleep-timer';
 import {
   CountdownTimer,
   FADE_OUT_WINDOW_SECONDS,
@@ -127,6 +128,7 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
     const timer = timerRef.current;
     return () => {
       timer.clear();
+      nativeSleepTimer?.cancel();
       try {
         player.clearLockScreenControls();
       } catch {
@@ -303,6 +305,7 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
     (minutes: number | null) => {
       if (minutes === null) {
         timerRef.current.clear();
+        nativeSleepTimer?.cancel();
         setActiveTimer(null);
         setRemainingTime(0);
         return;
@@ -311,6 +314,7 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
       timerRef.current.start(minutes, {
         onTick: (remaining) => setRemainingTime(remaining),
         onComplete: () => {
+          nativeSleepTimer?.cancel();
           player.pause();
           setPlayingState(false);
           setActiveTimer(null);
@@ -318,6 +322,9 @@ export function PlayerProvider({ children }: React.PropsWithChildren) {
           Alert.alert(tRef.current('timer-ended'), tRef.current('session-ended'));
         },
       });
+      // Android pauses JS timers while backgrounded; the native module sends a
+      // media pause key at the same wall-clock deadline so audio stops reliably.
+      nativeSleepTimer?.start(minutes * 60 * 1000);
     },
     [player, setPlayingState],
   );

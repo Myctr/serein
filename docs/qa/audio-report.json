@@ -1,0 +1,110 @@
+[
+  {
+    "file": "assets/audio/white-noise.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1616,
+    "peak": 0.6037,
+    "dcOffset": -0.000067,
+    "loopBoundaryJump": 0.13516,
+    "loopJumpRatio": 0.81,
+    "bytes": 745643
+  },
+  {
+    "file": "assets/audio/pink-noise.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1771,
+    "peak": 0.8224,
+    "dcOffset": -0.001343,
+    "loopBoundaryJump": 0.07965,
+    "loopJumpRatio": 1.04,
+    "bytes": 730409
+  },
+  {
+    "file": "assets/audio/rain.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1711,
+    "peak": 0.7396,
+    "dcOffset": 0.000189,
+    "loopBoundaryJump": 0.06659,
+    "loopJumpRatio": 0.49,
+    "bytes": 737270
+  },
+  {
+    "file": "assets/audio/ocean.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1423,
+    "peak": 0.9125,
+    "dcOffset": 0.000008,
+    "loopBoundaryJump": 0.04138,
+    "loopJumpRatio": 0.82,
+    "bytes": 726442
+  },
+  {
+    "file": "assets/audio/waterfall.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1726,
+    "peak": 0.7937,
+    "dcOffset": 0.000079,
+    "loopBoundaryJump": 0.17093,
+    "loopJumpRatio": 1.4,
+    "bytes": 730899
+  },
+  {
+    "file": "assets/audio/waves.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1293,
+    "peak": 0.9174,
+    "dcOffset": 0,
+    "loopBoundaryJump": 0.02313,
+    "loopJumpRatio": 0.5,
+    "bytes": 727477
+  },
+  {
+    "file": "assets/audio/fan.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1786,
+    "peak": 0.7752,
+    "dcOffset": 0.000292,
+    "loopBoundaryJump": 0.08063,
+    "loopJumpRatio": 1.69,
+    "bytes": 724693
+  },
+  {
+    "file": "assets/audio/underwater.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1791,
+    "peak": 0.9155,
+    "dcOffset": -0.000196,
+    "loopBoundaryJump": 0.05237,
+    "loopJumpRatio": 1.7,
+    "bytes": 723081
+  },
+  {
+    "file": "assets/audio/train.m4a",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSeconds": 60,
+    "rms": 0.1544,
+    "peak": 0.9141,
+    "dcOffset": 0.00086,
+    "loopBoundaryJump": 0.01691,
+    "loopJumpRatio": 0.36,
+    "bytes": 723988
+  }
+]

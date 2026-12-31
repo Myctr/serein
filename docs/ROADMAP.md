@@ -47,7 +47,8 @@ shipped product.
 - [x] iOS background audio configuration and Android foreground playback.
 - [x] Audio focus/interruption handling for calls, notifications, and other media apps.
 - [x] Lock-screen / media controls where supported.
-- [ ] Loop seam quality and loudness normalization (content review).
+- [x] Loop seam quality and loudness normalization (objective measurements via
+      `npm run qa:audio`; subjective listening remains in Phase 7 QA).
 - [x] Unit tests for wall-clock countdown, fade-out envelope, and audio helpers.
 - [ ] Physical-device interruption tests (calls, notifications, other media apps)
       remain part of Phase 7 QA.
@@ -89,9 +90,19 @@ shipped product.
 
 ## Phase 7 — QA & release
 
-- [ ] Physical iPhone and Android QA matrix.
-- [ ] Background/lock-screen/timer/audio-focus scenarios.
-- [ ] Offline, favorites, recents, language/RTL persistence.
-- [ ] Performance: memory, long sessions, rapid mode switching.
-- [ ] TestFlight/Internal track review feedback loop.
-- [ ] Store release and GitHub tagged release.
+- [x] Native config QA for bundle IDs, versions, background audio, permissions,
+      and absence of IAP/ads/tracking SDKs (`npm run qa:config`, in CI).
+- [x] Objective audio QA for duration, loudness, peak, DC offset, and loop
+      boundary continuity (`npm run qa:audio`, `docs/qa/audio-report.json`).
+- [x] Release-build Maestro smoke flows on iPhone 17 simulator (iOS 27.3) and
+      Android 17 emulator: core playback/persistence and Arabic RTL
+      (`docs/QA_REPORT.md`, `docs/qa/screenshots/`).
+- [x] Background 5-minute timer verified on simulator/emulator; Android uses
+      local native module `modules/serein-sleep-timer` to pause at the deadline.
+- [ ] Subjective listening on device speakers/headphones (part of the manual
+      QA matrix).
+- [ ] Physical iPhone and Android QA matrix (`docs/QA_PLAN.md`, DEV-01…DEV-11).
+- [ ] Background/lock-screen/timer/audio-focus scenarios on physical devices.
+- [ ] Performance: memory, long sessions, rapid mode switching on devices.
+- [ ] TestFlight/Internal track review feedback loop (requires store accounts).
+- [ ] Store release and GitHub tagged release (requires store approval).

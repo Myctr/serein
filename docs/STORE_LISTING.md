@@ -69,18 +69,21 @@ Dimensions:
 
 ## URLs
 
-The metadata currently uses the planned GitHub Pages base URL:
+The metadata uses the live GitHub Pages base URL, deployed by the
+`Deploy legal site` workflow:
 
 ```text
 https://myctr.github.io/serein/
 ```
 
-Before submitting, deploy `legal-site/` to GitHub Pages and make sure the final
-repo/Pages URL matches the URLs in `store/metadata/*.json`:
+The public pages are:
 
 - `/{locale}/privacy/`
 - `/{locale}/terms/`
 - `/{locale}/support/`
+
+The locale landing pages (`/{locale}/`) link all three. Re-check these URLs
+after any legal copy change before pasting them into the store consoles.
 
 ## Review notes
 

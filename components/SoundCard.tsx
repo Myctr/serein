@@ -26,23 +26,30 @@ export function SoundCard({
 }: SoundCardProps) {
   const { colors } = useTheme();
   const { t } = useI18n();
+  const favoriteLabel = isFavorite
+    ? t('remove-from-favorites')
+    : t('add-to-favorites');
 
   if (variant === 'featured') {
     return (
-      <Pressable
-        onPress={onPress}
-        accessibilityRole="button"
-        accessibilityLabel={t(sound.nameKey)}
-        style={({ pressed }) => [
+      <View
+        style={[
           styles.featured,
           {
             backgroundColor: colors.surface,
             borderColor: isActive ? colors.accent : colors.border,
-            opacity: pressed ? 0.92 : 1,
           },
         ]}
       >
-        <View style={styles.featuredTop}>
+        <Pressable
+          onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={`${t(sound.nameKey)}, ${t(sound.useCaseKeys[0])}`}
+          style={({ pressed }) => [
+            styles.featuredMain,
+            { opacity: pressed ? 0.92 : 1 },
+          ]}
+        >
           <View
             style={[
               styles.featuredIcon,
@@ -51,78 +58,83 @@ export function SoundCard({
           >
             <Ionicons name={sound.icon} size={26} color={sound.accent} />
           </View>
-          <Pressable
-            onPress={onToggleFavorite}
-            hitSlop={10}
-            accessibilityRole="button"
-            accessibilityLabel={
-              isFavorite
-                ? t('remove-from-favorites')
-                : t('add-to-favorites')
-            }
-            style={styles.favoriteButton}
-          >
-            <Ionicons
-              name={isFavorite ? 'heart' : 'heart-outline'}
-              size={22}
-              color={isFavorite ? colors.accent : colors.textMuted}
+          <View style={styles.featuredCopy}>
+            <AppText variant="subheading" numberOfLines={1}>
+              {t(sound.nameKey)}
+            </AppText>
+            <AppText variant="caption" tone="muted" numberOfLines={1}>
+              {t(sound.useCaseKeys[0])}
+            </AppText>
+          </View>
+          {isActive ? (
+            <View
+              style={[styles.activeDot, { backgroundColor: colors.accent }]}
             />
-          </Pressable>
-        </View>
-        <View style={styles.featuredCopy}>
-          <AppText variant="subheading" numberOfLines={1}>
-            {t(sound.nameKey)}
-          </AppText>
-          <AppText variant="caption" tone="muted" numberOfLines={1}>
-            {t(sound.useCaseKeys[0])}
-          </AppText>
-        </View>
-        {isActive ? (
-          <View
-            style={[styles.activeDot, { backgroundColor: colors.accent }]}
+          ) : null}
+        </Pressable>
+        <Pressable
+          onPress={onToggleFavorite}
+          hitSlop={10}
+          accessibilityRole="button"
+          accessibilityLabel={favoriteLabel}
+          style={styles.favoriteButton}
+        >
+          <Ionicons
+            name={isFavorite ? 'heart' : 'heart-outline'}
+            size={22}
+            color={isFavorite ? colors.accent : colors.textMuted}
           />
-        ) : null}
-      </Pressable>
+        </Pressable>
+      </View>
     );
   }
 
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={t(sound.nameKey)}
-      style={({ pressed }) => [
+    <View
+      style={[
         styles.row,
         {
           backgroundColor: colors.surface,
           borderColor: isActive ? colors.accent : colors.border,
-          opacity: pressed ? 0.92 : 1,
         },
       ]}
     >
-      <View
-        style={[styles.rowIcon, { backgroundColor: `${sound.accent}22` }]}
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={`${t(sound.nameKey)}, ${sound.useCaseKeys
+          .slice(0, 2)
+          .map((key) => t(key))
+          .join(' · ')}`}
+        style={({ pressed }) => [
+          styles.rowMain,
+          { opacity: pressed ? 0.92 : 1 },
+        ]}
       >
-        <Ionicons name={sound.icon} size={24} color={sound.accent} />
-      </View>
-      <View style={styles.rowCopy}>
-        <AppText variant="bodyStrong" numberOfLines={1}>
-          {t(sound.nameKey)}
-        </AppText>
-        <AppText variant="caption" tone="muted" numberOfLines={1}>
-          {sound.useCaseKeys
-            .slice(0, 2)
-            .map((key) => t(key))
-            .join(' · ')}
-        </AppText>
-      </View>
+        <View
+          style={[styles.rowIcon, { backgroundColor: `${sound.accent}22` }]}
+        >
+          <Ionicons name={sound.icon} size={24} color={sound.accent} />
+        </View>
+        <View style={styles.rowCopy}>
+          <AppText variant="bodyStrong" numberOfLines={1}>
+            {t(sound.nameKey)}
+          </AppText>
+          <AppText variant="caption" tone="muted" numberOfLines={1}>
+            {sound.useCaseKeys
+              .slice(0, 2)
+              .map((key) => t(key))
+              .join(' · ')}
+          </AppText>
+        </View>
+        <View style={styles.favoriteSpacer} />
+        <Ionicons name="chevron-forward" size={18} color={colors.textSubtle} />
+      </Pressable>
       <Pressable
         onPress={onToggleFavorite}
         hitSlop={10}
         accessibilityRole="button"
-        accessibilityLabel={
-          isFavorite ? t('remove-from-favorites') : t('add-to-favorites')
-        }
+        accessibilityLabel={favoriteLabel}
         style={styles.rowFavorite}
       >
         <Ionicons
@@ -131,8 +143,7 @@ export function SoundCard({
           color={isFavorite ? colors.accent : colors.textMuted}
         />
       </Pressable>
-      <Ionicons name="chevron-forward" size={18} color={colors.textSubtle} />
-    </Pressable>
+    </View>
   );
 }
 
@@ -141,13 +152,10 @@ const styles = StyleSheet.create({
     width: 210,
     borderRadius: radius.lg,
     borderWidth: 1,
+  },
+  featuredMain: {
     padding: spacing.lg,
     gap: spacing.lg,
-  },
-  featuredTop: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
   },
   featuredIcon: {
     width: 48,
@@ -157,10 +165,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   favoriteButton: {
+    position: 'absolute',
+    top: spacing.lg,
+    right: spacing.lg,
     width: 36,
     height: 36,
     alignItems: 'center',
     justifyContent: 'center',
+    zIndex: 1,
   },
   featuredCopy: {
     gap: 2,
@@ -174,12 +186,14 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   row: {
+    borderRadius: radius.lg,
+    borderWidth: 1,
+  },
+  rowMain: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
     padding: spacing.md,
-    borderRadius: radius.lg,
-    borderWidth: 1,
   },
   rowIcon: {
     width: 48,
@@ -192,10 +206,19 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 2,
   },
+  favoriteSpacer: {
+    width: 36,
+    height: 36,
+  },
   rowFavorite: {
+    position: 'absolute',
+    right: spacing.md + 30,
+    top: '50%',
+    marginTop: -18,
     width: 36,
     height: 36,
     alignItems: 'center',
     justifyContent: 'center',
+    zIndex: 1,
   },
 });

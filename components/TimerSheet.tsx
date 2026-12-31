@@ -69,6 +69,9 @@ export function TimerSheet({
                 onSelect(null);
                 onClose();
               }}
+              accessibilityRole="button"
+              accessibilityLabel={t('timer-off')}
+              accessibilityState={{ selected: activeTimer === null }}
               style={[
                 styles.option,
                 {
@@ -98,6 +101,9 @@ export function TimerSheet({
                     onSelect(minutes);
                     onClose();
                   }}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(timerLabelKey(minutes))}
+                  accessibilityState={{ selected }}
                   style={[
                     styles.option,
                     {
@@ -127,6 +133,7 @@ export function TimerSheet({
           <Pressable
             onPress={onClose}
             accessibilityRole="button"
+            accessibilityLabel={t('cancel')}
             style={[styles.cancel, { backgroundColor: colors.surfaceMuted }]}
           >
             <AppText variant="bodyStrong">{t('cancel')}</AppText>
