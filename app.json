@@ -1,20 +1,28 @@
 {
   "expo": {
-    "name": "Just Noise",
-    "slug": "just-noise",
+    "name": "Serein",
+    "slug": "serein",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "justnoise",
+    "scheme": "serein",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.myctrdev.serein",
+      "buildNumber": "1",
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"],
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.myctrdev.serein",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#007AFF"
+        "backgroundColor": "#0A1220"
       }
     },
     "web": {
@@ -30,26 +38,12 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#007AFF"
+          "backgroundColor": "#0A1220"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
-    },
-    "fonts": [
-      {
-        "asset": "./assets/fonts/Ubuntu-Regular.ttf",
-        "family": "Ubuntu"
-      },
-      {
-        "asset": "./assets/fonts/Ubuntu-Medium.ttf",
-        "family": "Ubuntu-Medium"
-      },
-      {
-        "asset": "./assets/fonts/Ubuntu-Bold.ttf",
-        "family": "Ubuntu-Bold"
-      }
-    ]
+    }
   }
 }

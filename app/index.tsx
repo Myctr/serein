@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -16,7 +16,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { audioManager, formatTime } from "../utils/audio";
 import TimerModal from "../components/TimerModal";
 import LanguageModal from "../components/LanguageModal";
-import { Stack } from "expo-router";
 import {
   Language,
   languages,
@@ -24,7 +23,7 @@ import {
   getDeviceLanguage,
 } from "../utils/i18n";
 
-const LANGUAGE_STORAGE_KEY = "@noise_app_language";
+const LANGUAGE_STORAGE_KEY = "@serein/language.v1";
 
 interface NoiseMode {
   id: string;
@@ -160,6 +159,16 @@ export default function NoiseGenerator() {
   const [showLanguageModal, setShowLanguageModal] = useState(false);
   const [activeTimer, setActiveTimer] = useState<number | null>(null);
   const [remainingTime, setRemainingTime] = useState<number>(0);
+  const isPlayingRef = useRef(isPlaying);
+  const languageRef = useRef(currentLanguage);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  useEffect(() => {
+    languageRef.current = currentLanguage;
+  }, [currentLanguage]);
 
   // Load saved language or detect device language on first launch
   useEffect(() => {
@@ -199,19 +208,18 @@ export default function NoiseGenerator() {
   };
 
   useEffect(() => {
-    // Request audio permissions when the component mounts
+    // Configure playback behavior once when the screen mounts.
     const setupAudio = async () => {
       try {
         await Audio.setAudioModeAsync({
           playsInSilentModeIOS: true,
           staysActiveInBackground: true,
         });
-        await audioManager.loadSound(selectedMode.soundFile);
       } catch (error) {
         console.error("Error setting up audio:", error);
         Alert.alert(
-          getTranslation(currentLanguage.id, "error"),
-          getTranslation(currentLanguage.id, "audio-error")
+          getTranslation(languageRef.current.id, "error"),
+          getTranslation(languageRef.current.id, "audio-error")
         );
       }
     };
@@ -225,31 +233,43 @@ export default function NoiseGenerator() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     const loadNewSound = async () => {
-      // Stop the current sound before loading the new one
-      if (audioManager.hasLoadedSound()) {
-        await audioManager.stopSound();
-      }
-      await audioManager.loadSound(selectedMode.soundFile);
-      if (isPlaying) {
-        await audioManager.playSound();
+      try {
+        // Stop the current sound before loading the new one.
+        if (audioManager.hasLoadedSound()) {
+          await audioManager.stopSound();
+        }
+        await audioManager.loadSound(selectedMode.soundFile);
+        if (!cancelled && isPlayingRef.current) {
+          await audioManager.playSound();
+        }
+      } catch (error) {
+        console.error("Error loading sound:", error);
+        if (!cancelled) {
+          Alert.alert(
+            getTranslation(languageRef.current.id, "error"),
+            getTranslation(languageRef.current.id, "audio-error")
+          );
+        }
       }
     };
 
     loadNewSound();
-  }, [selectedMode]);
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedMode.soundFile]);
 
   useEffect(() => {
-    // Update noise modes when language changes
+    // Update noise modes and keep the current selection when language changes.
     const updatedModes = getNoiseModes(currentLanguage.id);
     setNoiseModes(updatedModes);
-    // Update selected mode with new translations
-    setSelectedMode(
-      updatedModes.find((mode) => mode.id === selectedMode.id) ||
-        updatedModes[0]
+    setSelectedMode((current) =>
+      updatedModes.find((mode) => mode.id === current.id) || updatedModes[0]
     );
 
-    // Update RTL layout for Arabic
+    // Update RTL layout for Arabic.
     if (currentLanguage.direction === "rtl" && !I18nManager.isRTL) {
       I18nManager.forceRTL(true);
     } else if (currentLanguage.direction === "ltr" && I18nManager.isRTL) {
@@ -310,7 +330,6 @@ export default function NoiseGenerator() {
         { backgroundColor: selectedMode.backgroundColor },
       ]}
     >
-      <Stack.Screen options={{ headerShown: false }} />
       <StatusBar style="auto" />
 
       {/* Language Selection Button */}

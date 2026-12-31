@@ -1,50 +1,76 @@
-# Welcome to your Expo app 👋
+# Serein
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Serein** is a calm, offline noise app for sleep, focus, and relaxation. It is
+an open-source Expo/React Native app distributed as a paid download on the App
+Store and Google Play — no subscriptions, no credits, no ads, and no account.
 
-## Get started
+## Features
 
-1. Install dependencies
+- 9 carefully selected noise and ambience modes
+- Loop playback with a sleep/focus timer
+- Favorites-ready library foundation
+- 5 languages: English, Turkish, German, French, Arabic (RTL)
+- Lightweight local preferences with AsyncStorage
+- Dark, modern interface built with a reusable design system
+- No tracking, no ads, no third-party accounts
 
-   ```bash
-   npm install
-   ```
+> Serein is in active development. The current phase focuses on project
+> foundations, cleanup, and the new product identity.
 
-2. Start the app
+## Getting started
 
-   ```bash
-    npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requirements: Node 20+, npm, and Expo tooling.
 
 ```bash
-npm run reset-project
+npm install
+npm run start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then open the app in a development build, an iOS simulator, an Android emulator,
+or Expo Go.
 
-## Learn more
+### Checks
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run lint
+npm run typecheck
+npm test
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project structure
 
-## Join the community
+```text
+app/                  Expo Router screens
+components/           Reusable UI components and sheets
+utils/                Audio manager and localization catalog
+assets/audio/         Noise and ambience loops
+assets/fonts/         Ubuntu font family
+assets/images/        Brand icon, splash, and store artwork
+docs/                 Product decisions and phased roadmap
+scripts/              Reproducible asset generation
+```
 
-Join our community of developers creating universal apps.
+## Product model
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Paid app**: one-time store purchase, no in-app purchases.
+- **No accounts or backend**: all preferences stay on-device.
+- **No advertising or tracking**.
+- **Open source**: MIT licensed; the source is public while the store build is
+  a paid convenience.
+
+Bundle identifiers: `com.myctrdev.serein`.
+
+## Roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for the phased plan and
+[docs/PRODUCT_DECISIONS.md](docs/PRODUCT_DECISIONS.md) for product decisions.
+
+## Audio and asset licensing
+
+Audio recordings and fonts shipped with Serein must be compatible with the
+project license and store distribution requirements. A complete attribution and
+license record is maintained in `NOTICE` (Phase 4 of the roadmap).
+
+## License
+
+MIT © 2026 Muhammed Yasin ÇOTUR. See [LICENSE](LICENSE).

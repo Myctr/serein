@@ -30,9 +30,15 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
+
+# tests / logs
+coverage/
+*.log
 
 app-example

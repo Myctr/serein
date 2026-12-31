@@ -1,0 +1,94 @@
+# Serein — Phased Roadmap
+
+Each phase ends with lint, typecheck, tests, and a runnable Expo export where
+applicable. Phases 0–1 are the foundation; phases 2–7 turn Serein into a
+shipped product.
+
+## Phase 0 — Product decisions & discovery
+
+- [x] Name, tagline, and bundle IDs (`com.myctrdev.serein`).
+- [x] Paid-app model (no subscriptions/credits/IAP/login/ads).
+- [x] Open-source license choice (MIT).
+- [x] Initial store category, age-rating, and privacy plan.
+- [ ] Audio and font license inventory.
+
+## Phase 1 — Project cleanup & foundation
+
+- [x] Remove `create-expo-app` template screens, components, hooks, and assets.
+- [x] Rename project to Serein in `app.json`, `package.json`, and storage keys.
+- [x] Add iOS/Android bundle identifiers and version metadata.
+- [x] Add new brand icon, adaptive icon, splash mark, and favicon.
+- [x] Load the Ubuntu font family explicitly in the root layout.
+- [x] Fix existing React Hook dependency issues.
+- [x] Add ESLint, typecheck, and Jest scripts with a baseline i18n test.
+- [x] Initial product docs (README, product decisions, roadmap, license).
+- [x] Verify iOS Expo export succeeds.
+- [ ] Upgrade Expo SDK / React Native with `expo-audio` migration (tracked with
+      the audio engine work so the upgrade does not break playback).
+
+## Phase 2 — Modern product UI
+
+- [ ] Design system tokens: colors, typography, spacing, radii, shadows.
+- [ ] Light/dark theme and responsive tablet layout.
+- [ ] Tab architecture: Sounds, Favorites, Settings.
+- [ ] Sounds library with search, categories, and featured cards.
+- [ ] Player screen: large play/pause, volume, timer, fade-out control.
+- [ ] Favorites persistence and recently played.
+- [ ] About/Settings: language, theme, licenses, privacy, support.
+- [ ] Accessibility pass: labels, focus order, contrast, dynamic type, RTL.
+
+## Phase 3 — Audio engine & background behavior
+
+- [ ] Serialize/cancel in-flight sound loads; remove duplicate initial load.
+- [ ] Migrate to the current Expo audio stack (`expo-audio` / Track Player)
+      alongside the SDK upgrade.
+- [ ] Reliable timer based on wall-clock timestamps; restore after backgrounding.
+- [ ] Fade-out in the final 20–30 seconds.
+- [ ] iOS background audio configuration and Android foreground playback.
+- [ ] Audio focus/ducking for calls, notifications, and other media apps.
+- [ ] Lock-screen / media controls where supported.
+- [ ] Loop seam quality, loudness normalization, and interruption tests.
+
+## Phase 4 — Content & license compliance
+
+- [ ] Document every audio source, license, and attribution.
+- [ ] Replace any unlicensed or unverifiable recordings.
+- [ ] Add `NOTICE` and font license records.
+- [x] Remove the legacy audio-trim script (deleted in Phase 1).
+- [ ] Add or remove unused audio files (`10-Water`, `16-Dryer`, `22-Heater`,
+      `25-Ocean`, `42-Rain`).
+- [ ] Verify loop quality and file sizes for the store bundle.
+
+## Phase 5 — Store & legal package
+
+- [ ] Privacy policy, terms/EULA, and support page.
+- [ ] App Store Connect and Play Console listing copy and screenshots
+      (iPhone 6.9", Dynamic Island medium, 13" iPad).
+- [ ] Confirm paid pricing in both stores; no IAP products needed.
+- [ ] Privacy: Data Not Collected; no login/demo account.
+- [ ] `eas.json`, signing setup, build/version numbers, release checklist.
+- [ ] TestFlight / Play internal testing and review submission.
+
+## Phase 6 — Open-source repository metadata
+
+- [ ] MIT `LICENSE` (created in Phase 1) and attribution files.
+- [ ] Replace template README with final project README (done in Phase 1;
+      refresh before release).
+- [ ] `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
+- [ ] Issue and PR templates.
+- [ ] GitHub Actions CI: lint, typecheck, Jest, Expo export.
+- [ ] GitHub repository settings:
+  - public visibility
+  - description, homepage, topics
+  - default branch `main`
+  - branch protection and release/tag policy
+- [ ] GitHub Pages or legal site for privacy/support URLs.
+
+## Phase 7 — QA & release
+
+- [ ] Physical iPhone and Android QA matrix.
+- [ ] Background/lock-screen/timer/audio-focus scenarios.
+- [ ] Offline, favorites, recents, language/RTL persistence.
+- [ ] Performance: memory, long sessions, rapid mode switching.
+- [ ] TestFlight/Internal track review feedback loop.
+- [ ] Store release and GitHub tagged release.
