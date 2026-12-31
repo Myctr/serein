@@ -54,13 +54,14 @@ shipped product.
 
 ## Phase 4 — Content & license compliance
 
-- [ ] Document every audio source, license, and attribution.
-- [ ] Replace any unlicensed or unverifiable recordings.
-- [ ] Add `NOTICE` and font license records.
+- [x] Document every audio source, license, and attribution.
+- [x] Replace any unlicensed or unverifiable recordings.
+- [x] Add `NOTICE`, `docs/ASSET_LICENSES.md`, and font license records.
 - [x] Remove the legacy audio-trim script (deleted in Phase 1).
-- [ ] Add or remove unused audio files (`10-Water`, `16-Dryer`, `22-Heater`,
+- [x] Add or remove unused audio files (`10-Water`, `16-Dryer`, `22-Heater`,
       `25-Ocean`, `42-Rain`).
-- [ ] Verify loop quality and file sizes for the store bundle.
+- [x] Verify loop construction (1.5 s crossfade) and file sizes (~0.7 MB each).
+      Final subjective listening remains in Phase 7 QA.
 
 ## Phase 5 — Store & legal package
 

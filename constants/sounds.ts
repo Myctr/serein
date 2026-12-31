@@ -25,7 +25,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'noise',
     icon: 'radio-outline',
     accent: '#60A5FA',
-    soundFile: require('../assets/audio/03-White-Noise-1min.mp3'),
+    soundFile: require('../assets/audio/white-noise.m4a'),
   },
   {
     id: 'pink',
@@ -35,7 +35,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'noise',
     icon: 'sparkles-outline',
     accent: '#F472B6',
-    soundFile: require('../assets/audio/07-PinkNoise-1min.mp3'),
+    soundFile: require('../assets/audio/pink-noise.m4a'),
   },
   {
     id: 'rain',
@@ -45,7 +45,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'nature',
     icon: 'rainy-outline',
     accent: '#38BDF8',
-    soundFile: require('../assets/audio/44-Rain-1min.mp3'),
+    soundFile: require('../assets/audio/rain.m4a'),
   },
   {
     id: 'ocean',
@@ -55,7 +55,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'nature',
     icon: 'water-outline',
     accent: '#2DD4BF',
-    soundFile: require('../assets/audio/26-Ocean-1min.mp3'),
+    soundFile: require('../assets/audio/ocean.m4a'),
   },
   {
     id: 'waterfall',
@@ -65,7 +65,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'nature',
     icon: 'analytics-outline',
     accent: '#22D3EE',
-    soundFile: require('../assets/audio/32-Waterfall-1min.mp3'),
+    soundFile: require('../assets/audio/waterfall.m4a'),
   },
   {
     id: 'waves',
@@ -75,7 +75,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'nature',
     icon: 'boat-outline',
     accent: '#818CF8',
-    soundFile: require('../assets/audio/47-Waves-1min.mp3'),
+    soundFile: require('../assets/audio/waves.m4a'),
   },
   {
     id: 'fan',
@@ -85,7 +85,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'ambient',
     icon: 'sync-circle-outline',
     accent: '#94A3B8',
-    soundFile: require('../assets/audio/20-Fan-1min.mp3'),
+    soundFile: require('../assets/audio/fan.m4a'),
   },
   {
     id: 'underwater',
@@ -95,7 +95,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'ambient',
     icon: 'fish-outline',
     accent: '#34D399',
-    soundFile: require('../assets/audio/38-Underwater-1min.mp3'),
+    soundFile: require('../assets/audio/underwater.m4a'),
   },
   {
     id: 'train',
@@ -105,7 +105,7 @@ export const SOUNDS: SoundDefinition[] = [
     category: 'ambient',
     icon: 'train-outline',
     accent: '#F59E0B',
-    soundFile: require('../assets/audio/51-Train-1min.mp3'),
+    soundFile: require('../assets/audio/train.m4a'),
   },
 ];
 
