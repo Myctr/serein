@@ -75,18 +75,17 @@ shipped product.
 
 ## Phase 6 — Open-source repository metadata
 
-- [ ] MIT `LICENSE` (created in Phase 1) and attribution files.
-- [ ] Replace template README with final project README (done in Phase 1;
-      refresh before release).
-- [ ] `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
-- [ ] Issue and PR templates.
-- [ ] GitHub Actions CI: lint, typecheck, Jest, Expo export.
+- [x] MIT `LICENSE` and attribution files (`NOTICE`, `docs/ASSET_LICENSES.md`).
+- [x] Replace template README with final project README.
+- [x] `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
+- [x] Issue and PR templates.
+- [x] GitHub Actions CI: lint, typecheck, Jest, Expo export, store validation, legal site build.
 - [ ] GitHub repository settings:
   - public visibility
   - description, homepage, topics
   - default branch `main`
   - branch protection and release/tag policy
-- [ ] GitHub Pages or legal site for privacy/support URLs.
+- [x] Legal site (`legal-site/`) and GitHub Pages deployment workflow.
 
 ## Phase 7 — QA & release
 

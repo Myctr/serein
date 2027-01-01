@@ -1,5 +1,10 @@
 # Serein
 
+[![CI](https://github.com/Myctr/serein/actions/workflows/ci.yml/badge.svg)](https://github.com/Myctr/serein/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
+[![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-0a1220.svg)](https://expo.dev)
+[![Legal pages](https://img.shields.io/badge/legal-pages-0f766e.svg)](https://myctr.github.io/serein/)
+
 **Serein** is a calm, offline noise app for sleep, focus, and relaxation. It is
 an open-source Expo/React Native app distributed as a paid download on the App
 Store and Google Play — no subscriptions, no credits, no ads, and no account.
@@ -14,8 +19,9 @@ Store and Google Play — no subscriptions, no credits, no ads, and no account.
 - Dark, modern interface built with a reusable design system
 - No tracking, no ads, no third-party accounts
 
-> Serein is in active development. The current phase focuses on project
-> foundations, cleanup, and the new product identity.
+Serein is an open-source project. Contributions, bug reports, and translations
+are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
+[SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
 
 ## Getting started
 

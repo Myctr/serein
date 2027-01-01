@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an idea that helps Serein feel calmer or more useful.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the use case or frustration.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like Serein to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approaches?
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Product guardrails
+      options:
+        - label: This keeps Serein offline, ad-free, account-free, and a one-time paid app.
+          required: true

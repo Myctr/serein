@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and privacy questions
+    url: https://myctr.github.io/serein/en/support/
+    about: Read FAQs or contact support by email.
+  - name: Security report
+    url: https://github.com/Myctr/serein/security/policy
+    about: Please report security vulnerabilities privately.

@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "legal:build": "node scripts/generate-legal-site.mjs",
-    "store:validate": "node scripts/validate-store-metadata.mjs"
+    "store:validate": "node scripts/validate-store-metadata.mjs",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run store:validate && npm run legal:build"
   },
   "jest": {
     "preset": "jest-expo"
