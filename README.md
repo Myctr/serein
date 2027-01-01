@@ -71,8 +71,9 @@ Bundle identifiers: `com.myctrdev.serein`.
 See [docs/ROADMAP.md](docs/ROADMAP.md) for the phased plan,
 [docs/PRODUCT_DECISIONS.md](docs/PRODUCT_DECISIONS.md) for product decisions,
 [docs/STORE_LISTING.md](docs/STORE_LISTING.md) for store metadata and review
-notes, and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) for the
-store/legal release checklist.
+notes, [docs/RELEASE_POLICY.md](docs/RELEASE_POLICY.md) for versioning/tag rules,
+and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) for the store/legal
+release checklist.
 
 Legal pages live in `legal/` and are built into `legal-site/` with:
 

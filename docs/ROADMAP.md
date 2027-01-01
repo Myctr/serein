@@ -80,11 +80,11 @@ shipped product.
 - [x] `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
 - [x] Issue and PR templates.
 - [x] GitHub Actions CI: lint, typecheck, Jest, Expo export, store validation, legal site build.
-- [ ] GitHub repository settings:
-  - public visibility
-  - description, homepage, topics
-  - default branch `main`
-  - branch protection and release/tag policy
+- [x] GitHub repository settings:
+  - [x] public visibility
+  - [x] description, homepage, topics
+  - [x] default branch `main`
+  - [x] branch protection and release/tag policy (`docs/RELEASE_POLICY.md`)
 - [x] Legal site (`legal-site/`) and GitHub Pages deployment workflow.
 
 ## Phase 7 — QA & release
